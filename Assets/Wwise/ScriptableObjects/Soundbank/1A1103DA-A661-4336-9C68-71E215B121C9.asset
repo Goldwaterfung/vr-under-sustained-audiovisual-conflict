@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcad7a9a843d7f648b0a8bd5902f73c6, type: 3}
+  m_Name: 1A1103DA-A661-4336-9C68-71E215B121C9
+  m_EditorClassIdentifier: 
+  objectName: TitleScreen
+  id: 152105657
+  guid: 1A1103DA-A661-4336-9C68-71E215B121C9

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PluginInfo Platform="Windows" BasePlatform="Windows">
+	<PluginLibs>
+		<PluginLib LibName="System" LibId="11403271" Type="AudioDevice"/>
+		<PluginLib LibName="No Output" LibId="11862023" Type="AudioDevice"/>
+		<PluginLib LibName="Spatial Audio HOA Decoder" LibId="1896809475" Type="Effect" DLL="Spatial_Audio_HOA_Decoder" StaticLib="Spatial_Audio_HOA_DecoderFX"/>
+	</PluginLibs>
+	<FileHash>{7B1CF476-8E93-AD2A-AFDB-823669FEC1E9}</FileHash>
+</PluginInfo>

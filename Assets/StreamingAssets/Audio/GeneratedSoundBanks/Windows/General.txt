@@ -1,0 +1,6 @@
+Event	ID	Name			Wwise Object Path	Notes
+	3304205661	Play_Birds_chirping			\Default Work Unit\Animals\Animals\Play_Birds_chirping	
+
+In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
+	785837127	Birds_chirping	C:\Users\MRLAB\Documents\1132002 Saw\WwiseProjects\CapturyClient_WwiseProject\.cache\Windows\SFX\Birds_chirping_D79FB2B7.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Animals\Animals\Animals_Bird\Bird\Birds_chirping		1248096
+

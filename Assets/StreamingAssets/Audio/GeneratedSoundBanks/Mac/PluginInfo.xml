@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PluginInfo Platform="Mac" BasePlatform="Mac">
+	<PluginLibs>
+		<PluginLib LibName="System" LibId="11403271" Type="AudioDevice"/>
+		<PluginLib LibName="No Output" LibId="11862023" Type="AudioDevice"/>
+		<PluginLib LibName="Spatial Audio HOA Decoder" LibId="1896809475" Type="Effect" DLL="Spatial_Audio_HOA_Decoder" StaticLib="Spatial_Audio_HOA_DecoderFX"/>
+	</PluginLibs>
+	<FileHash>{287E2168-8355-DE38-CD77-90B515FD380B}</FileHash>
+</PluginInfo>
