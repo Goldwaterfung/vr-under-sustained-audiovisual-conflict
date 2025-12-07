@@ -83,8 +83,8 @@ Material:
     - _cloudsHeight: 300
     - _cloudsPosition: 500
     m_Colors:
-    - _CloudsColor: {r: 0.8490566, g: 0.8490566, b: 0.8490566, a: 1}
+    - _CloudsColor: {r: 0.6603774, g: 0.6603774, b: 0.6603774, a: 1}
     - _DirectionSpeed: {r: -32.72, g: -2.35, b: 10, a: -7.6}
     - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
-    - _ScatteringColor: {r: 1, g: 1, b: 1, a: 1}
+    - _ScatteringColor: {r: 0.4056604, g: 0.4056604, b: 0.4056604, a: 1}
   m_BuildTextureStacks: []
