@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -5,12 +6,10 @@ namespace TrustYourEars.Game
 {
     public enum GameState
     {
-        MainMenu,
         Playing,
         LevelComplete,
         GameWon,
         GameLost,
-        Paused
     }
 
     public class GameManager : MonoBehaviour
@@ -18,7 +17,14 @@ namespace TrustYourEars.Game
         public static GameManager Instance { get; private set; }
         public GameState CurrentState { get; private set; }
 
-        [SerializeField] private bool autoStartGame = true;
+        [Header("Lighting Settings")]
+        [SerializeField] private Light directionalLight;
+        private Coroutine _directionalLightCoroutine;
+        private Coroutine _environmentLightCoroutine;
+
+        [Header("WWise")]
+        [SerializeField] private AK.Wwise.Event gameWonEvent;
+        [SerializeField] private AK.Wwise.Event gameOverEvent;
 
         private void Awake()
         {
@@ -31,26 +37,14 @@ namespace TrustYourEars.Game
             DontDestroyOnLoad(gameObject);
         }
 
-        private void Start()
-        {
-            if (ScoreManager.Instance != null)
-            {
-                ScoreManager.Instance.OnGameLost.AddListener(GameOver);
-            }
-
-            if (autoStartGame)
-            {
-                Invoke(nameof(StartGame), 0.5f); // Small delay to ensure other systems are ready
-            }
-        }
-
-        public void StartGame()
+        public bool StartGame()
         {
             if (LevelManager.Instance != null)
             {
                 LevelManager.Instance.StartFirstLevel();
             }
             SetState(GameState.Playing);
+            return true;
         }
 
         public void RestartLevel()
@@ -64,6 +58,7 @@ namespace TrustYourEars.Game
 
         public void NextLevel()
         {
+            Debug.LogWarning("Loading next level...");
             if (LevelManager.Instance != null)
             {
                 LevelManager.Instance.LoadNextLevel();
@@ -71,16 +66,10 @@ namespace TrustYourEars.Game
             SetState(GameState.Playing);
         }
 
-        public void ReturnToMainMenu()
-        {
-            SetState(GameState.MainMenu);
-            // Assuming scene 0 is MainMenu or by name
-            SceneManager.LoadScene(0); 
-        }
-
         public void GameOver()
         {
             SetState(GameState.GameLost);
+            PostGameOverSound();
         }
 
         public void SetState(GameState newState)
@@ -95,15 +84,77 @@ namespace TrustYourEars.Game
                     // Time.timeScale = 0f;
                     break;
                 case GameState.GameLost:
-                    if (TargetSpawner.Instance != null)
+                    if (TargetManager.Instance != null)
                     {
-                        TargetSpawner.Instance.StopSpawning();
+                        TargetManager.Instance.StopSpawning();
                     }
                     break;
                 case GameState.Playing:
                     Time.timeScale = 1f;
                     break;
             }
+        }
+
+        public void PostGameWonSound()
+        {
+            gameWonEvent.Post(gameObject);
+        }
+
+        public void PostGameOverSound()
+        {
+            gameOverEvent.Post(gameObject);
+        }
+
+        public void SetEnvironmentLightingIntensity(float targetIntensity, float duration = 1.5f)
+        {
+            if (_environmentLightCoroutine != null)
+            {
+                StopCoroutine(_environmentLightCoroutine);
+            }
+            _environmentLightCoroutine = StartCoroutine(LerpAmbientIntensity(targetIntensity, duration));
+        }
+
+        private System.Collections.IEnumerator LerpAmbientIntensity(float targetIntensity, float duration)
+        {
+            float startIntensity = RenderSettings.ambientIntensity;
+            float time = 0f;
+
+            while (time < duration)
+            {
+                time += Time.deltaTime;
+                float t = Mathf.Clamp01(time / duration);
+                RenderSettings.ambientIntensity = Mathf.Lerp(startIntensity, targetIntensity, t);
+                yield return null;
+            }
+
+            RenderSettings.ambientIntensity = targetIntensity;
+        }
+
+        public void SetDirectionalLightIntensity(float targetIntensity, float duration = 1.5f)
+        {
+            if (directionalLight == null) return;
+
+            if (_directionalLightCoroutine != null)
+            {
+                StopCoroutine(_directionalLightCoroutine);
+            }
+            _directionalLightCoroutine = StartCoroutine(LerpDirectionalLightIntensity(targetIntensity, duration));
+        }
+
+        private System.Collections.IEnumerator LerpDirectionalLightIntensity(float targetIntensity, float duration)
+        {
+            float startIntensity = directionalLight.intensity;
+            float time = 0f;
+
+            while (time < duration)
+            {
+                time += Time.deltaTime;
+                float t = Mathf.Clamp01(time / duration);
+                directionalLight.intensity = Mathf.Lerp(startIntensity, targetIntensity, t);
+                yield return null;
+            }
+
+            directionalLight.intensity = targetIntensity;
         }
     }
 }

@@ -20,11 +20,11 @@ MonoBehaviour:
       guid: 00000000000000000000000000000000
     - ElementName: Default Work Unit
       ObjectType: 12
-      guid: 2cbfb8faa932dd439f04ba346598f789
+      guid: 65351dc93bdd2f4c9716323ec49b81a1
     ParentPath: Virtual Acoustics\Default Work Unit
-    guid: 2cbfb8faa932dd439f04ba346598f789
+    guid: 65351dc93bdd2f4c9716323ec49b81a1
     GuidInternal: 
-    m_lastTime: -8584634507011613717
+    m_lastTime: -8584349501930402222
     List: []
   AuxBusWwu:
   - PhysicalPath: Master-Mixer Hierarchy\Default Work Unit.wwu
@@ -34,14 +34,14 @@ MonoBehaviour:
       guid: 00000000000000000000000000000000
     - ElementName: Default Work Unit
       ObjectType: 12
-      guid: 438ad5d62408fa409a542720a855d303
+      guid: 29c1b8ea6ae96444a1ca99ed624c457d
     ParentPath: Master-Mixer Hierarchy\Default Work Unit
-    guid: 438ad5d62408fa409a542720a855d303
+    guid: 29c1b8ea6ae96444a1ca99ed624c457d
     GuidInternal: 
-    m_lastTime: -8584622362167049426
+    m_lastTime: -8584252829238514175
     List:
     - name: Ambisonic
-      guid: c1458ea58696314b99a597cba3a541fc
+      guid: cc6f564a167f744185e9921bc7edc13e
       id: 1034652824
       PathAndIcons:
       - ElementName: Master-Mixer Hierarchy
@@ -49,100 +49,14 @@ MonoBehaviour:
         guid: 00000000000000000000000000000000
       - ElementName: Default Work Unit
         ObjectType: 12
-        guid: 438ad5d62408fa409a542720a855d303
+        guid: 29c1b8ea6ae96444a1ca99ed624c457d
       - ElementName: Master Audio Bus
         ObjectType: 2
         guid: d8a41415a61d2a41a17e75ca0c2149f3
       - ElementName: Ambisonic
         ObjectType: 2
-        guid: c1458ea58696314b99a597cba3a541fc
+        guid: cc6f564a167f744185e9921bc7edc13e
       Path: Master-Mixer Hierarchy\Default Work Unit\Master Audio Bus\Ambisonic
-    - name: Ambisonic_Ambient
-      guid: 6c41f3478f012748a64c14585b2ce48e
-      id: 827959577
-      PathAndIcons:
-      - ElementName: Master-Mixer Hierarchy
-        ObjectType: 5
-        guid: 00000000000000000000000000000000
-      - ElementName: Default Work Unit
-        ObjectType: 12
-        guid: 438ad5d62408fa409a542720a855d303
-      - ElementName: Master Audio Bus
-        ObjectType: 2
-        guid: d8a41415a61d2a41a17e75ca0c2149f3
-      - ElementName: Ambisonic
-        ObjectType: 2
-        guid: c1458ea58696314b99a597cba3a541fc
-      - ElementName: Ambisonic_World
-        ObjectType: 2
-        guid: 246c9e552c7637469d3dbf50847b4258
-      - ElementName: Ambisonic_Ambient
-        ObjectType: 2
-        guid: 6c41f3478f012748a64c14585b2ce48e
-      Path: Master-Mixer Hierarchy\Default Work Unit\Master Audio Bus\Ambisonic\Ambisonic_World\Ambisonic_Ambient
-    - name: Ambisonic_Music
-      guid: f80d1946cf867c43b84bac4d4c25df6e
-      id: 88270988
-      PathAndIcons:
-      - ElementName: Master-Mixer Hierarchy
-        ObjectType: 5
-        guid: 00000000000000000000000000000000
-      - ElementName: Default Work Unit
-        ObjectType: 12
-        guid: 438ad5d62408fa409a542720a855d303
-      - ElementName: Master Audio Bus
-        ObjectType: 2
-        guid: d8a41415a61d2a41a17e75ca0c2149f3
-      - ElementName: Ambisonic
-        ObjectType: 2
-        guid: c1458ea58696314b99a597cba3a541fc
-      - ElementName: Ambisonic_Non_World
-        ObjectType: 2
-        guid: 3accbd219981b34c926be922f134a4fa
-      - ElementName: Ambisonic_Music
-        ObjectType: 2
-        guid: f80d1946cf867c43b84bac4d4c25df6e
-      Path: Master-Mixer Hierarchy\Default Work Unit\Master Audio Bus\Ambisonic\Ambisonic_Non_World\Ambisonic_Music
-    - name: Ambisonic_Non_World
-      guid: 3accbd219981b34c926be922f134a4fa
-      id: 3929210901
-      PathAndIcons:
-      - ElementName: Master-Mixer Hierarchy
-        ObjectType: 5
-        guid: 00000000000000000000000000000000
-      - ElementName: Default Work Unit
-        ObjectType: 12
-        guid: 438ad5d62408fa409a542720a855d303
-      - ElementName: Master Audio Bus
-        ObjectType: 2
-        guid: d8a41415a61d2a41a17e75ca0c2149f3
-      - ElementName: Ambisonic
-        ObjectType: 2
-        guid: c1458ea58696314b99a597cba3a541fc
-      - ElementName: Ambisonic_Non_World
-        ObjectType: 2
-        guid: 3accbd219981b34c926be922f134a4fa
-      Path: Master-Mixer Hierarchy\Default Work Unit\Master Audio Bus\Ambisonic\Ambisonic_Non_World
-    - name: Ambisonic_World
-      guid: 246c9e552c7637469d3dbf50847b4258
-      id: 2983742641
-      PathAndIcons:
-      - ElementName: Master-Mixer Hierarchy
-        ObjectType: 5
-        guid: 00000000000000000000000000000000
-      - ElementName: Default Work Unit
-        ObjectType: 12
-        guid: 438ad5d62408fa409a542720a855d303
-      - ElementName: Master Audio Bus
-        ObjectType: 2
-        guid: d8a41415a61d2a41a17e75ca0c2149f3
-      - ElementName: Ambisonic
-        ObjectType: 2
-        guid: c1458ea58696314b99a597cba3a541fc
-      - ElementName: Ambisonic_World
-        ObjectType: 2
-        guid: 246c9e552c7637469d3dbf50847b4258
-      Path: Master-Mixer Hierarchy\Default Work Unit\Master Audio Bus\Ambisonic\Ambisonic_World
     - name: Master Audio Bus
       guid: d8a41415a61d2a41a17e75ca0c2149f3
       id: 3803692087
@@ -152,68 +66,11 @@ MonoBehaviour:
         guid: 00000000000000000000000000000000
       - ElementName: Default Work Unit
         ObjectType: 12
-        guid: 438ad5d62408fa409a542720a855d303
+        guid: 29c1b8ea6ae96444a1ca99ed624c457d
       - ElementName: Master Audio Bus
         ObjectType: 2
         guid: d8a41415a61d2a41a17e75ca0c2149f3
       Path: Master-Mixer Hierarchy\Default Work Unit\Master Audio Bus
-    - name: Music
-      guid: 5f4dc0929179a24995bb922e845f4dd1
-      id: 3991942870
-      PathAndIcons:
-      - ElementName: Master-Mixer Hierarchy
-        ObjectType: 5
-        guid: 00000000000000000000000000000000
-      - ElementName: Default Work Unit
-        ObjectType: 12
-        guid: 438ad5d62408fa409a542720a855d303
-      - ElementName: Master Audio Bus
-        ObjectType: 2
-        guid: d8a41415a61d2a41a17e75ca0c2149f3
-      - ElementName: Non_World
-        ObjectType: 2
-        guid: 94088dfa682e0245ae475d3a81f0ce8d
-      - ElementName: Music
-        ObjectType: 2
-        guid: 5f4dc0929179a24995bb922e845f4dd1
-      Path: Master-Mixer Hierarchy\Default Work Unit\Master Audio Bus\Non_World\Music
-    - name: Non_World
-      guid: 94088dfa682e0245ae475d3a81f0ce8d
-      id: 3869140995
-      PathAndIcons:
-      - ElementName: Master-Mixer Hierarchy
-        ObjectType: 5
-        guid: 00000000000000000000000000000000
-      - ElementName: Default Work Unit
-        ObjectType: 12
-        guid: 438ad5d62408fa409a542720a855d303
-      - ElementName: Master Audio Bus
-        ObjectType: 2
-        guid: d8a41415a61d2a41a17e75ca0c2149f3
-      - ElementName: Non_World
-        ObjectType: 2
-        guid: 94088dfa682e0245ae475d3a81f0ce8d
-      Path: Master-Mixer Hierarchy\Default Work Unit\Master Audio Bus\Non_World
-    - name: UI
-      guid: 73115479059abb48bc6af5bc1cc48170
-      id: 1551306167
-      PathAndIcons:
-      - ElementName: Master-Mixer Hierarchy
-        ObjectType: 5
-        guid: 00000000000000000000000000000000
-      - ElementName: Default Work Unit
-        ObjectType: 12
-        guid: 438ad5d62408fa409a542720a855d303
-      - ElementName: Master Audio Bus
-        ObjectType: 2
-        guid: d8a41415a61d2a41a17e75ca0c2149f3
-      - ElementName: Non_World
-        ObjectType: 2
-        guid: 94088dfa682e0245ae475d3a81f0ce8d
-      - ElementName: UI
-        ObjectType: 2
-        guid: 73115479059abb48bc6af5bc1cc48170
-      Path: Master-Mixer Hierarchy\Default Work Unit\Master Audio Bus\Non_World\UI
   BankWwu:
   - PhysicalPath: SoundBanks\Default Work Unit.wwu
     PathAndIcons:
@@ -222,122 +79,27 @@ MonoBehaviour:
       guid: 00000000000000000000000000000000
     - ElementName: Default Work Unit
       ObjectType: 12
-      guid: 6043f0e22624f346b887629d6da67955
+      guid: 558db1c4ae0573459601f4f624e00035
     ParentPath: SoundBanks\Default Work Unit
-    guid: 6043f0e22624f346b887629d6da67955
+    guid: 558db1c4ae0573459601f4f624e00035
     GuidInternal: 
-    m_lastTime: -8584634502381168291
-    List: []
-  - PhysicalPath: SoundBanks\General.wwu
-    PathAndIcons:
-    - ElementName: SoundBanks
-      ObjectType: 5
-      guid: 00000000000000000000000000000000
-    - ElementName: Default Work Unit
-      ObjectType: 12
-      guid: 6043f0e22624f346b887629d6da67955
-    - ElementName: General
-      ObjectType: 12
-      guid: a978ee1838d4bf4aa628be2acee7afb0
-    ParentPath: SoundBanks\Default Work Unit\General
-    guid: a978ee1838d4bf4aa628be2acee7afb0
-    GuidInternal: 
-    m_lastTime: -8584622367247687209
+    m_lastTime: -8584258625059775870
     List:
-    - name: General
-      guid: 9f5f363c2c293d45b49b81e55fb125b2
-      id: 133642231
+    - name: Main
+      guid: 8c99c08759a7d1419d2b65b88d690a5b
+      id: 3161908922
       PathAndIcons:
       - ElementName: SoundBanks
         ObjectType: 5
         guid: 00000000000000000000000000000000
       - ElementName: Default Work Unit
         ObjectType: 12
-        guid: 6043f0e22624f346b887629d6da67955
-      - ElementName: General
-        ObjectType: 12
-        guid: a978ee1838d4bf4aa628be2acee7afb0
-      - ElementName: General
+        guid: 558db1c4ae0573459601f4f624e00035
+      - ElementName: Main
         ObjectType: 7
-        guid: 9f5f363c2c293d45b49b81e55fb125b2
-      Path: SoundBanks\Default Work Unit\General\General
-    - name: TitleScreen
-      guid: da03111a61a636439c6871e215b121c9
-      id: 152105657
-      PathAndIcons:
-      - ElementName: SoundBanks
-        ObjectType: 5
-        guid: 00000000000000000000000000000000
-      - ElementName: Default Work Unit
-        ObjectType: 12
-        guid: 6043f0e22624f346b887629d6da67955
-      - ElementName: General
-        ObjectType: 12
-        guid: a978ee1838d4bf4aa628be2acee7afb0
-      - ElementName: TitleScreen
-        ObjectType: 7
-        guid: da03111a61a636439c6871e215b121c9
-      Path: SoundBanks\Default Work Unit\General\TitleScreen
+        guid: 8c99c08759a7d1419d2b65b88d690a5b
+      Path: SoundBanks\Default Work Unit\Main
   EventWwu:
-  - PhysicalPath: Events\Animals.wwu
-    PathAndIcons:
-    - ElementName: Events
-      ObjectType: 5
-      guid: 00000000000000000000000000000000
-    - ElementName: Default Work Unit
-      ObjectType: 12
-      guid: 7cf8068555e19948a8099c6cbd2f81ff
-    - ElementName: Animals
-      ObjectType: 12
-      guid: 51bc2cc186104247988363780ce3696d
-    ParentPath: Events\Default Work Unit\Animals
-    guid: 51bc2cc186104247988363780ce3696d
-    GuidInternal: 
-    m_lastTime: -8584634495084538204
-    List:
-    - name: Animals
-      guid: bfd75b1368f22d4d937fee2fc656a89b
-      id: 949388280
-      PathAndIcons:
-      - ElementName: Events
-        ObjectType: 5
-        guid: 00000000000000000000000000000000
-      - ElementName: Default Work Unit
-        ObjectType: 12
-        guid: 7cf8068555e19948a8099c6cbd2f81ff
-      - ElementName: Animals
-        ObjectType: 12
-        guid: 51bc2cc186104247988363780ce3696d
-      - ElementName: Animals
-        ObjectType: 4
-        guid: bfd75b1368f22d4d937fee2fc656a89b
-      Path: Events\Default Work Unit\Animals\Animals
-      maxAttenuation: 0
-      maxDuration: -1
-      minDuration: -1
-    - name: Play_Birds_chirping
-      guid: b4fc13b8f643a84d8f4d335194d9c429
-      id: 3304205661
-      PathAndIcons:
-      - ElementName: Events
-        ObjectType: 5
-        guid: 00000000000000000000000000000000
-      - ElementName: Default Work Unit
-        ObjectType: 12
-        guid: 7cf8068555e19948a8099c6cbd2f81ff
-      - ElementName: Animals
-        ObjectType: 12
-        guid: 51bc2cc186104247988363780ce3696d
-      - ElementName: Animals
-        ObjectType: 4
-        guid: bfd75b1368f22d4d937fee2fc656a89b
-      - ElementName: Play_Birds_chirping
-        ObjectType: 3
-        guid: b4fc13b8f643a84d8f4d335194d9c429
-      Path: Events\Default Work Unit\Animals\Animals\Play_Birds_chirping
-      maxAttenuation: 0
-      maxDuration: -1
-      minDuration: -1
   - PhysicalPath: Events\Default Work Unit.wwu
     PathAndIcons:
     - ElementName: Events
@@ -345,88 +107,606 @@ MonoBehaviour:
       guid: 00000000000000000000000000000000
     - ElementName: Default Work Unit
       ObjectType: 12
-      guid: 7cf8068555e19948a8099c6cbd2f81ff
+      guid: bba36efba1de494e8c92bec148e28ed6
     ParentPath: Events\Default Work Unit
-    guid: 7cf8068555e19948a8099c6cbd2f81ff
+    guid: bba36efba1de494e8c92bec148e28ed6
     GuidInternal: 
-    m_lastTime: -8584622375436967940
-    List: []
-  - PhysicalPath: Events\Music.wwu
-    PathAndIcons:
-    - ElementName: Events
-      ObjectType: 5
-      guid: 00000000000000000000000000000000
-    - ElementName: Default Work Unit
-      ObjectType: 12
-      guid: 7cf8068555e19948a8099c6cbd2f81ff
-    - ElementName: Music
-      ObjectType: 12
-      guid: 038c987a04381f459690ddb66c20df7b
-    ParentPath: Events\Default Work Unit\Music
-    guid: 038c987a04381f459690ddb66c20df7b
-    GuidInternal: 
-    m_lastTime: -8584622375436867906
+    m_lastTime: -8584258625059745544
     List:
-    - name: General
-      guid: ae8ab9847ab1984e91b24304b36423f6
-      id: 133642231
+    - name: Animals
+      guid: 72cece312500d741a570ba529bfdaf2e
+      id: 949388280
       PathAndIcons:
       - ElementName: Events
         ObjectType: 5
         guid: 00000000000000000000000000000000
       - ElementName: Default Work Unit
         ObjectType: 12
-        guid: 7cf8068555e19948a8099c6cbd2f81ff
-      - ElementName: Music
-        ObjectType: 12
-        guid: 038c987a04381f459690ddb66c20df7b
-      - ElementName: General
+        guid: bba36efba1de494e8c92bec148e28ed6
+      - ElementName: Scene
         ObjectType: 4
-        guid: ae8ab9847ab1984e91b24304b36423f6
-      Path: Events\Default Work Unit\Music\General
+        guid: a969339c6bbd8b41841efd33a50f253a
+      - ElementName: Animals
+        ObjectType: 4
+        guid: 72cece312500d741a570ba529bfdaf2e
+      Path: Events\Default Work Unit\Scene\Animals
       maxAttenuation: 0
       maxDuration: -1
       minDuration: -1
-    - name: Music_TitleScreen
-      guid: da203a3ca1dada4d84f0272a7049b6db
-      id: 1532327793
+    - name: Cat
+      guid: 15c67f2a918ed64ebc6969518c77f6b7
+      id: 983016379
       PathAndIcons:
       - ElementName: Events
         ObjectType: 5
         guid: 00000000000000000000000000000000
       - ElementName: Default Work Unit
         ObjectType: 12
-        guid: 7cf8068555e19948a8099c6cbd2f81ff
-      - ElementName: Music
-        ObjectType: 12
-        guid: 038c987a04381f459690ddb66c20df7b
-      - ElementName: SoundbankSpecific
+        guid: bba36efba1de494e8c92bec148e28ed6
+      - ElementName: Scene
         ObjectType: 4
-        guid: 1f0ebe9b14a37f4bb03dd923f62f5dd1
-      - ElementName: Music_TitleScreen
+        guid: a969339c6bbd8b41841efd33a50f253a
+      - ElementName: Animals
+        ObjectType: 4
+        guid: 72cece312500d741a570ba529bfdaf2e
+      - ElementName: Cat
+        ObjectType: 4
+        guid: 15c67f2a918ed64ebc6969518c77f6b7
+      Path: Events\Default Work Unit\Scene\Animals\Cat
+      maxAttenuation: 0
+      maxDuration: -1
+      minDuration: -1
+    - name: Chicken
+      guid: bc61289a270aa44caa2c36e62a1806f8
+      id: 4251222990
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: bba36efba1de494e8c92bec148e28ed6
+      - ElementName: Scene
+        ObjectType: 4
+        guid: a969339c6bbd8b41841efd33a50f253a
+      - ElementName: Animals
+        ObjectType: 4
+        guid: 72cece312500d741a570ba529bfdaf2e
+      - ElementName: Chicken
+        ObjectType: 4
+        guid: bc61289a270aa44caa2c36e62a1806f8
+      Path: Events\Default Work Unit\Scene\Animals\Chicken
+      maxAttenuation: 0
+      maxDuration: -1
+      minDuration: -1
+    - name: Deer
+      guid: 1e4731fcde67b34a876af3e8e0e61edf
+      id: 1976939193
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: bba36efba1de494e8c92bec148e28ed6
+      - ElementName: Scene
+        ObjectType: 4
+        guid: a969339c6bbd8b41841efd33a50f253a
+      - ElementName: Animals
+        ObjectType: 4
+        guid: 72cece312500d741a570ba529bfdaf2e
+      - ElementName: Deer
+        ObjectType: 4
+        guid: 1e4731fcde67b34a876af3e8e0e61edf
+      Path: Events\Default Work Unit\Scene\Animals\Deer
+      maxAttenuation: 0
+      maxDuration: -1
+      minDuration: -1
+    - name: Dog
+      guid: d37c7cd2448cce4fa6b019a7783e2d24
+      id: 546651181
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: bba36efba1de494e8c92bec148e28ed6
+      - ElementName: Scene
+        ObjectType: 4
+        guid: a969339c6bbd8b41841efd33a50f253a
+      - ElementName: Animals
+        ObjectType: 4
+        guid: 72cece312500d741a570ba529bfdaf2e
+      - ElementName: Dog
+        ObjectType: 4
+        guid: d37c7cd2448cce4fa6b019a7783e2d24
+      Path: Events\Default Work Unit\Scene\Animals\Dog
+      maxAttenuation: 0
+      maxDuration: -1
+      minDuration: -1
+    - name: Play_Cat_Footsteps
+      guid: 5bd70f57f55acf408d31b3d6c8710a1d
+      id: 3334346886
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: bba36efba1de494e8c92bec148e28ed6
+      - ElementName: Scene
+        ObjectType: 4
+        guid: a969339c6bbd8b41841efd33a50f253a
+      - ElementName: Animals
+        ObjectType: 4
+        guid: 72cece312500d741a570ba529bfdaf2e
+      - ElementName: Cat
+        ObjectType: 4
+        guid: 15c67f2a918ed64ebc6969518c77f6b7
+      - ElementName: Play_Cat_Footsteps
         ObjectType: 3
-        guid: da203a3ca1dada4d84f0272a7049b6db
-      Path: Events\Default Work Unit\Music\SoundbankSpecific\Music_TitleScreen
-      maxAttenuation: 0
-      maxDuration: -1
-      minDuration: -1
-    - name: SoundbankSpecific
-      guid: 1f0ebe9b14a37f4bb03dd923f62f5dd1
-      id: 1175010472
+        guid: 5bd70f57f55acf408d31b3d6c8710a1d
+      Path: Events\Default Work Unit\Scene\Animals\Cat\Play_Cat_Footsteps
+      maxAttenuation: 16
+      maxDuration: 0.69991666
+      minDuration: 0.403875
+    - name: Play_Cat_Meow
+      guid: 84256a64468a114ba9ffc7702efa8426
+      id: 2051353701
       PathAndIcons:
       - ElementName: Events
         ObjectType: 5
         guid: 00000000000000000000000000000000
       - ElementName: Default Work Unit
         ObjectType: 12
-        guid: 7cf8068555e19948a8099c6cbd2f81ff
-      - ElementName: Music
-        ObjectType: 12
-        guid: 038c987a04381f459690ddb66c20df7b
-      - ElementName: SoundbankSpecific
+        guid: bba36efba1de494e8c92bec148e28ed6
+      - ElementName: Scene
         ObjectType: 4
-        guid: 1f0ebe9b14a37f4bb03dd923f62f5dd1
-      Path: Events\Default Work Unit\Music\SoundbankSpecific
+        guid: a969339c6bbd8b41841efd33a50f253a
+      - ElementName: Animals
+        ObjectType: 4
+        guid: 72cece312500d741a570ba529bfdaf2e
+      - ElementName: Cat
+        ObjectType: 4
+        guid: 15c67f2a918ed64ebc6969518c77f6b7
+      - ElementName: Play_Cat_Meow
+        ObjectType: 3
+        guid: 84256a64468a114ba9ffc7702efa8426
+      Path: Events\Default Work Unit\Scene\Animals\Cat\Play_Cat_Meow
+      maxAttenuation: 16
+      maxDuration: 3.0302083
+      minDuration: 0.86204165
+    - name: Play_Chicken_sound
+      guid: 81bf7fddcb622c4db28471fa5418eb5f
+      id: 2277520211
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: bba36efba1de494e8c92bec148e28ed6
+      - ElementName: Scene
+        ObjectType: 4
+        guid: a969339c6bbd8b41841efd33a50f253a
+      - ElementName: Animals
+        ObjectType: 4
+        guid: 72cece312500d741a570ba529bfdaf2e
+      - ElementName: Chicken
+        ObjectType: 4
+        guid: bc61289a270aa44caa2c36e62a1806f8
+      - ElementName: Play_Chicken_sound
+        ObjectType: 3
+        guid: 81bf7fddcb622c4db28471fa5418eb5f
+      Path: Events\Default Work Unit\Scene\Animals\Chicken\Play_Chicken_sound
+      maxAttenuation: 0
+      maxDuration: 7.032
+      minDuration: 7.0269375
+    - name: Play_Correct_answer_Mono
+      guid: efa8f57779109a4ea6e133bf09bfb045
+      id: 700929865
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: bba36efba1de494e8c92bec148e28ed6
+      - ElementName: UI
+        ObjectType: 4
+        guid: 7bd422c26ca7c4469b2bc43d2c1a28fa
+      - ElementName: Play_Correct_answer_Mono
+        ObjectType: 3
+        guid: efa8f57779109a4ea6e133bf09bfb045
+      Path: Events\Default Work Unit\UI\Play_Correct_answer_Mono
+      maxAttenuation: 0
+      maxDuration: 2.5679166
+      minDuration: 2.5679166
+    - name: Play_Deer_Footsteps
+      guid: 910922d3e77114479b96ecf38f165494
+      id: 3471791822
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: bba36efba1de494e8c92bec148e28ed6
+      - ElementName: Scene
+        ObjectType: 4
+        guid: a969339c6bbd8b41841efd33a50f253a
+      - ElementName: Animals
+        ObjectType: 4
+        guid: 72cece312500d741a570ba529bfdaf2e
+      - ElementName: Deer
+        ObjectType: 4
+        guid: 1e4731fcde67b34a876af3e8e0e61edf
+      - ElementName: Play_Deer_Footsteps
+        ObjectType: 3
+        guid: 910922d3e77114479b96ecf38f165494
+      Path: Events\Default Work Unit\Scene\Animals\Deer\Play_Deer_Footsteps
+      maxAttenuation: 16
+      maxDuration: 0.76847917
+      minDuration: 0.679125
+    - name: Play_Deer_Sound
+      guid: b7145d24bb071f4d91f0a20ec04abec9
+      id: 3498075882
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: bba36efba1de494e8c92bec148e28ed6
+      - ElementName: Scene
+        ObjectType: 4
+        guid: a969339c6bbd8b41841efd33a50f253a
+      - ElementName: Animals
+        ObjectType: 4
+        guid: 72cece312500d741a570ba529bfdaf2e
+      - ElementName: Deer
+        ObjectType: 4
+        guid: 1e4731fcde67b34a876af3e8e0e61edf
+      - ElementName: Play_Deer_Sound
+        ObjectType: 3
+        guid: b7145d24bb071f4d91f0a20ec04abec9
+      Path: Events\Default Work Unit\Scene\Animals\Deer\Play_Deer_Sound
+      maxAttenuation: 16
+      maxDuration: 5
+      minDuration: 4
+    - name: Play_Dog_Bark
+      guid: 1b44679d231fdc4191dd021be29005ca
+      id: 2632436053
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: bba36efba1de494e8c92bec148e28ed6
+      - ElementName: Scene
+        ObjectType: 4
+        guid: a969339c6bbd8b41841efd33a50f253a
+      - ElementName: Animals
+        ObjectType: 4
+        guid: 72cece312500d741a570ba529bfdaf2e
+      - ElementName: Dog
+        ObjectType: 4
+        guid: d37c7cd2448cce4fa6b019a7783e2d24
+      - ElementName: Play_Dog_Bark
+        ObjectType: 3
+        guid: 1b44679d231fdc4191dd021be29005ca
+      Path: Events\Default Work Unit\Scene\Animals\Dog\Play_Dog_Bark
+      maxAttenuation: 16
+      maxDuration: 5.424
+      minDuration: 0.42397916
+    - name: Play_Dog_Footsteps
+      guid: ed3c6386933dbc449aa935b815610edc
+      id: 546592636
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: bba36efba1de494e8c92bec148e28ed6
+      - ElementName: Scene
+        ObjectType: 4
+        guid: a969339c6bbd8b41841efd33a50f253a
+      - ElementName: Animals
+        ObjectType: 4
+        guid: 72cece312500d741a570ba529bfdaf2e
+      - ElementName: Dog
+        ObjectType: 4
+        guid: d37c7cd2448cce4fa6b019a7783e2d24
+      - ElementName: Play_Dog_Footsteps
+        ObjectType: 3
+        guid: ed3c6386933dbc449aa935b815610edc
+      Path: Events\Default Work Unit\Scene\Animals\Dog\Play_Dog_Footsteps
+      maxAttenuation: 16
+      maxDuration: 0.71054167
+      minDuration: 0.69991666
+    - name: Play_Level_completed_Mono
+      guid: 5603d4514743534f8546d3102e74f1ce
+      id: 1731422412
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: bba36efba1de494e8c92bec148e28ed6
+      - ElementName: UI
+        ObjectType: 4
+        guid: 7bd422c26ca7c4469b2bc43d2c1a28fa
+      - ElementName: Play_Level_completed_Mono
+        ObjectType: 3
+        guid: 5603d4514743534f8546d3102e74f1ce
+      Path: Events\Default Work Unit\UI\Play_Level_completed_Mono
+      maxAttenuation: 0
+      maxDuration: 8.04
+      minDuration: 8.04
+    - name: Play_No_life_Mono
+      guid: b535307afe95d843a5cb0fac138e5148
+      id: 1365558298
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: bba36efba1de494e8c92bec148e28ed6
+      - ElementName: UI
+        ObjectType: 4
+        guid: 7bd422c26ca7c4469b2bc43d2c1a28fa
+      - ElementName: Play_No_life_Mono
+        ObjectType: 3
+        guid: b535307afe95d843a5cb0fac138e5148
+      Path: Events\Default Work Unit\UI\Play_No_life_Mono
+      maxAttenuation: 0
+      maxDuration: 3.0563333
+      minDuration: 3.0563333
+    - name: Play_Off_Flashlight_Mono
+      guid: f6f082ebabb6fd4481c045c8d14f1980
+      id: 3926997440
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: bba36efba1de494e8c92bec148e28ed6
+      - ElementName: UI
+        ObjectType: 4
+        guid: 7bd422c26ca7c4469b2bc43d2c1a28fa
+      - ElementName: Play_Off_Flashlight_Mono
+        ObjectType: 3
+        guid: f6f082ebabb6fd4481c045c8d14f1980
+      Path: Events\Default Work Unit\UI\Play_Off_Flashlight_Mono
+      maxAttenuation: 0
+      maxDuration: 1.056
+      minDuration: 1.056
+    - name: Play_On_Flashlight_Mono
+      guid: 8d0a0837bc9665498d2725c3fc0d0f10
+      id: 3970531148
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: bba36efba1de494e8c92bec148e28ed6
+      - ElementName: UI
+        ObjectType: 4
+        guid: 7bd422c26ca7c4469b2bc43d2c1a28fa
+      - ElementName: Play_On_Flashlight_Mono
+        ObjectType: 3
+        guid: 8d0a0837bc9665498d2725c3fc0d0f10
+      Path: Events\Default Work Unit\UI\Play_On_Flashlight_Mono
+      maxAttenuation: 0
+      maxDuration: 1.0971458
+      minDuration: 1.0971458
+    - name: Play_Roar
+      guid: 31133cda54d30b4fa284b56f1f2bcb6e
+      id: 2770252186
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: bba36efba1de494e8c92bec148e28ed6
+      - ElementName: Scene
+        ObjectType: 4
+        guid: a969339c6bbd8b41841efd33a50f253a
+      - ElementName: Animals
+        ObjectType: 4
+        guid: 72cece312500d741a570ba529bfdaf2e
+      - ElementName: Tiger
+        ObjectType: 4
+        guid: 087e63fe37659b469fb62eebd3129ea4
+      - ElementName: Play_Roar
+        ObjectType: 3
+        guid: 31133cda54d30b4fa284b56f1f2bcb6e
+      Path: Events\Default Work Unit\Scene\Animals\Tiger\Play_Roar
+      maxAttenuation: 16
+      maxDuration: 2.5
+      minDuration: 2
+    - name: Play_Shoot_Mono
+      guid: 2d0ee54209d3e848914423c89681adda
+      id: 4002480011
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: bba36efba1de494e8c92bec148e28ed6
+      - ElementName: UI
+        ObjectType: 4
+        guid: 7bd422c26ca7c4469b2bc43d2c1a28fa
+      - ElementName: Play_Shoot_Mono
+        ObjectType: 3
+        guid: 2d0ee54209d3e848914423c89681adda
+      Path: Events\Default Work Unit\UI\Play_Shoot_Mono
+      maxAttenuation: 0
+      maxDuration: 1.9988333
+      minDuration: 1.9988333
+    - name: Play_Silent
+      guid: 52706ec65218034e9714726ebd711809
+      id: 4209596861
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: bba36efba1de494e8c92bec148e28ed6
+      - ElementName: Play_Silent
+        ObjectType: 3
+        guid: 52706ec65218034e9714726ebd711809
+      Path: Events\Default Work Unit\Play_Silent
+      maxAttenuation: 0
+      maxDuration: -1
+      minDuration: -1
+    - name: Play_Sine
+      guid: af52d7087415d04fb7b25344599ede7c
+      id: 4010112737
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: bba36efba1de494e8c92bec148e28ed6
+      - ElementName: Play_Sine
+        ObjectType: 3
+        guid: af52d7087415d04fb7b25344599ede7c
+      Path: Events\Default Work Unit\Play_Sine
+      maxAttenuation: 0
+      maxDuration: -1
+      minDuration: -1
+    - name: Play_Tiger_Footsteps
+      guid: a5a76b87d392974ca0dcd9a7ad1b7ef5
+      id: 891452547
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: bba36efba1de494e8c92bec148e28ed6
+      - ElementName: Scene
+        ObjectType: 4
+        guid: a969339c6bbd8b41841efd33a50f253a
+      - ElementName: Animals
+        ObjectType: 4
+        guid: 72cece312500d741a570ba529bfdaf2e
+      - ElementName: Tiger
+        ObjectType: 4
+        guid: 087e63fe37659b469fb62eebd3129ea4
+      - ElementName: Play_Tiger_Footsteps
+        ObjectType: 3
+        guid: a5a76b87d392974ca0dcd9a7ad1b7ef5
+      Path: Events\Default Work Unit\Scene\Animals\Tiger\Play_Tiger_Footsteps
+      maxAttenuation: 16
+      maxDuration: 0.69991666
+      minDuration: 0.679125
+    - name: Play_UI_On_Play_Mono
+      guid: 5c613617536d124fb554b7a71f97bb2d
+      id: 35899721
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: bba36efba1de494e8c92bec148e28ed6
+      - ElementName: UI
+        ObjectType: 4
+        guid: 7bd422c26ca7c4469b2bc43d2c1a28fa
+      - ElementName: Play_UI_On_Play_Mono
+        ObjectType: 3
+        guid: 5c613617536d124fb554b7a71f97bb2d
+      Path: Events\Default Work Unit\UI\Play_UI_On_Play_Mono
+      maxAttenuation: 0
+      maxDuration: 3.0563333
+      minDuration: 3.0563333
+    - name: Play_Wrong_Answer_Mono
+      guid: 105ccde5be37294d945c85bdf109134f
+      id: 2136797564
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: bba36efba1de494e8c92bec148e28ed6
+      - ElementName: UI
+        ObjectType: 4
+        guid: 7bd422c26ca7c4469b2bc43d2c1a28fa
+      - ElementName: Play_Wrong_Answer_Mono
+        ObjectType: 3
+        guid: 105ccde5be37294d945c85bdf109134f
+      Path: Events\Default Work Unit\UI\Play_Wrong_Answer_Mono
+      maxAttenuation: 0
+      maxDuration: 0.99264586
+      minDuration: 0.99264586
+    - name: Scene
+      guid: a969339c6bbd8b41841efd33a50f253a
+      id: 1926883983
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: bba36efba1de494e8c92bec148e28ed6
+      - ElementName: Scene
+        ObjectType: 4
+        guid: a969339c6bbd8b41841efd33a50f253a
+      Path: Events\Default Work Unit\Scene
+      maxAttenuation: 0
+      maxDuration: -1
+      minDuration: -1
+    - name: Tiger
+      guid: 087e63fe37659b469fb62eebd3129ea4
+      id: 3854606522
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: bba36efba1de494e8c92bec148e28ed6
+      - ElementName: Scene
+        ObjectType: 4
+        guid: a969339c6bbd8b41841efd33a50f253a
+      - ElementName: Animals
+        ObjectType: 4
+        guid: 72cece312500d741a570ba529bfdaf2e
+      - ElementName: Tiger
+        ObjectType: 4
+        guid: 087e63fe37659b469fb62eebd3129ea4
+      Path: Events\Default Work Unit\Scene\Animals\Tiger
+      maxAttenuation: 0
+      maxDuration: -1
+      minDuration: -1
+    - name: UI
+      guid: 7bd422c26ca7c4469b2bc43d2c1a28fa
+      id: 1551306167
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: bba36efba1de494e8c92bec148e28ed6
+      - ElementName: UI
+        ObjectType: 4
+        guid: 7bd422c26ca7c4469b2bc43d2c1a28fa
+      Path: Events\Default Work Unit\UI
       maxAttenuation: 0
       maxDuration: -1
       minDuration: -1
@@ -438,12 +718,54 @@ MonoBehaviour:
       guid: 00000000000000000000000000000000
     - ElementName: Default Work Unit
       ObjectType: 12
-      guid: 5ee5057d13a76d4c830961b0f2dc8f87
+      guid: 51cc20862322a443943bd43a706da4d6
     ParentPath: Game Parameters\Default Work Unit
-    guid: 5ee5057d13a76d4c830961b0f2dc8f87
+    guid: 51cc20862322a443943bd43a706da4d6
     GuidInternal: 
-    m_lastTime: -8584634507011553696
-    List: []
+    m_lastTime: -8584258651816348726
+    List:
+    - name: DecodeMethod
+      guid: e1070a8af46c5f48aaed935c24f6d825
+      id: 2959836148
+      PathAndIcons:
+      - ElementName: Game Parameters
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 51cc20862322a443943bd43a706da4d6
+      - ElementName: DecodeMethod
+        ObjectType: 13
+        guid: e1070a8af46c5f48aaed935c24f6d825
+      Path: Game Parameters\Default Work Unit\DecodeMethod
+    - name: MaxrE
+      guid: 47badf908af6d1478ec2273441bae6dd
+      id: 1460161018
+      PathAndIcons:
+      - ElementName: Game Parameters
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 51cc20862322a443943bd43a706da4d6
+      - ElementName: MaxrE
+        ObjectType: 13
+        guid: 47badf908af6d1478ec2273441bae6dd
+      Path: Game Parameters\Default Work Unit\MaxrE
+    - name: Output
+      guid: 6ae980ca1efc654fac8dcab40e944882
+      id: 1234004678
+      PathAndIcons:
+      - ElementName: Game Parameters
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 51cc20862322a443943bd43a706da4d6
+      - ElementName: Output
+        ObjectType: 13
+        guid: 6ae980ca1efc654fac8dcab40e944882
+      Path: Game Parameters\Default Work Unit\Output
   StateWwu:
   - PhysicalPath: States\Default Work Unit.wwu
     PathAndIcons:
@@ -452,11 +774,11 @@ MonoBehaviour:
       guid: 00000000000000000000000000000000
     - ElementName: Default Work Unit
       ObjectType: 12
-      guid: 3ca818eb3d1c824fb6da70f8acc727fa
+      guid: 9a606043982a104a944435300bc1cc4f
     ParentPath: States\Default Work Unit
-    guid: 3ca818eb3d1c824fb6da70f8acc727fa
+    guid: 9a606043982a104a944435300bc1cc4f
     GuidInternal: 
-    m_lastTime: -8584634507010863545
+    m_lastTime: -8584349501931166166
     List: []
   SwitchWwu:
   - PhysicalPath: Switches\Default Work Unit.wwu
@@ -466,11 +788,11 @@ MonoBehaviour:
       guid: 00000000000000000000000000000000
     - ElementName: Default Work Unit
       ObjectType: 12
-      guid: 0a33269d0eee244189fb5946ad343479
+      guid: 143b00670ee9ee479d2534b1a05f83ab
     ParentPath: Switches\Default Work Unit
-    guid: 0a33269d0eee244189fb5946ad343479
+    guid: 143b00670ee9ee479d2534b1a05f83ab
     GuidInternal: 
-    m_lastTime: -8584634507011303645
+    m_lastTime: -8584349501930329608
     List: []
   TriggerWwu:
   - PhysicalPath: Triggers\Default Work Unit.wwu
@@ -480,15 +802,15 @@ MonoBehaviour:
       guid: 00000000000000000000000000000000
     - ElementName: Default Work Unit
       ObjectType: 12
-      guid: 1b5658719f966347a51eca7cd65b47c8
+      guid: eb77b33cd63e2f4593dd3d2df753c7fb
     ParentPath: Triggers\Default Work Unit
-    guid: 1b5658719f966347a51eca7cd65b47c8
+    guid: eb77b33cd63e2f4593dd3d2df753c7fb
     GuidInternal: 
-    m_lastTime: -8584634507010683505
+    m_lastTime: -8584349501930753566
     List: []
-  ExpandedFileSystemItemIds: 090000001600000022000000
-  ExpandedWaapiItemIds: 0900000016000000
-  AutoSyncSelection: 0
+  ExpandedFileSystemItemIds: 010000000200000003000000050000000600000007000000080000000a0000000c0000001600000018000000190000001e0000002b000000a0000000b0000000a8010000a9010000aa010000a4020000c7020000c8020000c902000075190000
+  ExpandedWaapiItemIds: 0100000003000000050000000600000007000000080000000a0000000e0000000f0000001600000018000000190000001e0000002b000000a0000000b0000000a8010000a9010000aa010000a4020000c7020000c8020000c902000075190000
+  AutoSyncSelection: 1
   autoPopulateEnabled: 1
-  currentDataSource: 1
+  currentDataSource: 0
   CurrentPluginConfig: 

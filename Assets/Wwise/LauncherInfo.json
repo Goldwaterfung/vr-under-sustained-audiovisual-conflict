@@ -1,5 +1,5 @@
 {
-    "originalSdkFolder": "C:\\Program Files (x86)\\Audiokinetic\\Wwise2022.1.5.8242\\SDK",
+    "originalSdkFolder": "C:\\Audiokinetic\\Wwise2022.1.5.8242\\SDK",
     "currentVersion": {
         "nickname": "",
         "build": 2798,
@@ -27,18 +27,6 @@
         {
             "id": "DeploymentPlatforms",
             "valueId": "Android"
-        },
-        {
-            "id": "Packages",
-            "valueId": "Unity"
-        },
-        {
-            "id": "DeploymentPlatforms",
-            "valueId": "Mac"
-        },
-        {
-            "id": "DeploymentPlatforms",
-            "valueId": "Windows"
         }
     ]
 }

@@ -13,28 +13,44 @@ namespace AK
 {
     namespace EVENTS
     {
-        static const AkUniqueID MUSIC_TITLESCREEN = 1532327793U;
-        static const AkUniqueID PLAY_BIRDS_CHIRPING = 3304205661U;
+        static const AkUniqueID PLAY_CAT_FOOTSTEPS = 3334346886U;
+        static const AkUniqueID PLAY_CAT_MEOW = 2051353701U;
+        static const AkUniqueID PLAY_CHICKEN_SOUND = 2277520211U;
+        static const AkUniqueID PLAY_CORRECT_ANSWER_MONO = 700929865U;
+        static const AkUniqueID PLAY_DEER_FOOTSTEPS = 3471791822U;
+        static const AkUniqueID PLAY_DEER_SOUND = 3498075882U;
+        static const AkUniqueID PLAY_DOG_BARK = 2632436053U;
+        static const AkUniqueID PLAY_DOG_FOOTSTEPS = 546592636U;
+        static const AkUniqueID PLAY_LEVEL_COMPLETED_MONO = 1731422412U;
+        static const AkUniqueID PLAY_NO_LIFE_MONO = 1365558298U;
+        static const AkUniqueID PLAY_OFF_FLASHLIGHT_MONO = 3926997440U;
+        static const AkUniqueID PLAY_ON_FLASHLIGHT_MONO = 3970531148U;
+        static const AkUniqueID PLAY_ROAR = 2770252186U;
+        static const AkUniqueID PLAY_SHOOT_MONO = 4002480011U;
+        static const AkUniqueID PLAY_SILENT = 4209596861U;
+        static const AkUniqueID PLAY_SINE = 4010112737U;
+        static const AkUniqueID PLAY_TIGER_FOOTSTEPS = 891452547U;
+        static const AkUniqueID PLAY_UI_ON_PLAY_MONO = 35899721U;
+        static const AkUniqueID PLAY_WRONG_ANSWER_MONO = 2136797564U;
     } // namespace EVENTS
+
+    namespace GAME_PARAMETERS
+    {
+        static const AkUniqueID DECODEMETHOD = 2959836148U;
+        static const AkUniqueID MAXRE = 1460161018U;
+        static const AkUniqueID OUTPUT = 1234004678U;
+    } // namespace GAME_PARAMETERS
 
     namespace BANKS
     {
         static const AkUniqueID INIT = 1355168291U;
-        static const AkUniqueID GENERAL = 133642231U;
-        static const AkUniqueID TITLESCREEN = 152105657U;
+        static const AkUniqueID MAIN = 3161908922U;
     } // namespace BANKS
 
     namespace BUSSES
     {
         static const AkUniqueID AMBISONIC = 1034652824U;
-        static const AkUniqueID AMBISONIC_AMBIENT = 827959577U;
-        static const AkUniqueID AMBISONIC_MUSIC = 88270988U;
-        static const AkUniqueID AMBISONIC_NON_WORLD = 3929210901U;
-        static const AkUniqueID AMBISONIC_WORLD = 2983742641U;
         static const AkUniqueID MASTER_AUDIO_BUS = 3803692087U;
-        static const AkUniqueID MUSIC = 3991942870U;
-        static const AkUniqueID NON_WORLD = 3869140995U;
-        static const AkUniqueID UI = 1551306167U;
     } // namespace BUSSES
 
     namespace AUDIO_DEVICES

@@ -7,6 +7,27 @@ TagManager:
   - TPPCamera
   - FPPCamera
   - FreelookTarget
+  - QDSUIBackplateGradient
+  - QDSUISection
+  - QDSUIIcon
+  - QDSUISharedThemeColor
+  - QDSUISecondaryButton
+  - QDSUIPrimaryButton
+  - QDSUIAccentColor
+  - QDSUITextInvertedColor
+  - QDSUITextSecondaryInvertedColor
+  - QDSUITooltip
+  - QDSUIDestructiveButton
+  - QDSUIToggleButton
+  - QDSUITextSecondaryColor
+  - QDSUIToggleCheckboxRadio
+  - QDSUITextInputField
+  - QDSUIToggleBorderlessButton
+  - QDSUIToggleSwitch
+  - QDSUIBorderlessButton
+  - RealGoal
+  - FakeGoal
+  - Spline
   layers:
   - Default
   - TransparentFX
@@ -15,8 +36,8 @@ TagManager:
   - Water
   - UI
   - Terrain
-  - 
-  - 
+  - Overlay UI
+  - PostProcessing
   - 
   - 
   - 

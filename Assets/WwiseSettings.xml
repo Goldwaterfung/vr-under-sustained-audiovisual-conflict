@@ -10,8 +10,8 @@
   <ShowMissingRigidBodyWarning>true</ShowMissingRigidBodyWarning>
   <ShowSpatialAudioWarningMsg>true</ShowSpatialAudioWarningMsg>
   <WwiseInstallationPathMac />
-  <WwiseInstallationPathWindows>C:\Program Files (x86)\Audiokinetic\Wwise2022.1.5.8242</WwiseInstallationPathWindows>
-  <WwiseProjectPath>../../../../1132002 Saw/WwiseProjects/CapturyClient_WwiseProject/CapturyClient_WwiseProject.wproj</WwiseProjectPath>
+  <WwiseInstallationPathWindows>C:\Audiokinetic\Wwise2022.1.5.8242</WwiseInstallationPathWindows>
+  <WwiseProjectPath>../../VRGame_WwiseProject/VRGame_WwiseProject.wproj</WwiseProjectPath>
   <UseWaapi>true</UseWaapi>
   <WaapiPort>8080</WaapiPort>
   <WaapiIP>127.0.0.1</WaapiIP>

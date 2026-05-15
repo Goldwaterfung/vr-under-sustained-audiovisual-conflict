@@ -3,7 +3,7 @@ Shader "Custom/CartoonLightBeam"
     Properties
     {
         _MainColor ("Main Color", Color) = (0, 1, 1, 1)
-        _EmissionColor ("Emission Color", Color) = (0, 2, 2, 1)
+        [HDR] _EmissionColor ("Emission Color", Color) = (0, 2, 2, 1)
         _EmissionIntensity ("Emission Intensity", Range(0, 5)) = 2
         _RimPower ("Rim Power", Range(0.1, 8.0)) = 3.0
         _RimIntensity ("Rim Intensity", Range(0, 5)) = 2
@@ -11,6 +11,7 @@ Shader "Custom/CartoonLightBeam"
         _Alpha ("Alpha", Range(0, 1)) = 0.8
         _PulseSpeed ("Pulse Speed", Range(0, 10)) = 2.0
         _PulseAmount ("Pulse Amount", Range(0, 1)) = 0.3
+        _BeamWidth ("Beam Width", Range(0.1, 2.0)) = 1.0
     }
     
     SubShader
@@ -65,6 +66,7 @@ Shader "Custom/CartoonLightBeam"
             float _Alpha;
             float _PulseSpeed;
             float _PulseAmount;
+            float _BeamWidth;
             
             v2f vert (appdata v)
             {
@@ -98,8 +100,8 @@ Shader "Custom/CartoonLightBeam"
                 float pulse = sin(_Time.y * _PulseSpeed) * _PulseAmount + 1.0;
                 
                 // Gradient from center to edges (using UV coordinates)
-                float gradient = 1.0 - abs(i.uv.x - 0.5) * 2.0;
-                gradient = pow(gradient, 2.0);
+                float gradient = 1.0 - abs(i.uv.x - 0.5) * 2.0 / _BeamWidth;
+                gradient = saturate(pow(gradient, 2.0));
                 
                 // Combine effects
                 float glow = (rim + fresnel) * pulse * gradient;
@@ -110,9 +112,6 @@ Shader "Custom/CartoonLightBeam"
                 
                 // Apply alpha with fresnel for softer edges
                 col.a = _Alpha * (fresnel + 0.3) * gradient;
-                
-                // Clamp to prevent over-bright values in cartoon style
-                col.rgb = saturate(col.rgb);
                 
                 UNITY_APPLY_FOG(i.fogCoord, col);
                 return col;
@@ -158,6 +157,7 @@ Shader "Custom/CartoonLightBeam"
             float _FresnelPower;
             float _PulseSpeed;
             float _PulseAmount;
+            float _BeamWidth;
             
             v2f vert (appdata v)
             {
@@ -186,7 +186,7 @@ Shader "Custom/CartoonLightBeam"
                 float pulse = sin(_Time.y * _PulseSpeed) * _PulseAmount + 1.0;
                 
                 // Gradient
-                float gradient = 1.0 - abs(i.uv.x - 0.5) * 2.0;
+                float gradient = saturate(1.0 - abs(i.uv.x - 0.5) * 2.0 / _BeamWidth);
                 
                 fixed4 col = _EmissionColor * _EmissionIntensity * fresnel * pulse * gradient * 0.5;
                 

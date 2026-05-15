@@ -1,46 +1,26 @@
+using System;
 using UnityEngine;
 
 namespace TrustYourEars.Game
 {
-    [RequireComponent(typeof(Collider))]
     public class TargetScript : MonoBehaviour
     {
+        public static event Action<TargetScript> RealTargetHit;
         [Header("Target Identity")]
         [SerializeField] private bool isRealTarget = false;
         
         [Header("References")]
-        [SerializeField] private GameObject visualMeshParent;
-        private Collider targetCollider;
+        [SerializeField] private GameObject visualMesh;
+        [SerializeField] private GameObject soundObject;
         
         [Header("Hit State")]
         private bool hasBeenHit = false;
-        private string assignedIdentifier;
-
-        private void Awake()
-        {
-            targetCollider = GetComponent<Collider>();
-        }
 
         #region Initialization
 
-        public void Initialize(bool isReal, string identifier, GameObject mesh)
+        public void Initialize(bool isReal)
         {
             isRealTarget = isReal;
-            assignedIdentifier = identifier;
-            
-            if (mesh != null)
-            {
-                // If we already have a visual parent, use it, otherwise set the mesh as child
-                if (visualMeshParent != null)
-                {
-                    mesh.transform.SetParent(visualMeshParent.transform, false);
-                }
-                else
-                {
-                    mesh.transform.SetParent(transform, false);
-                    visualMeshParent = mesh;
-                }
-            }
         }
 
         #endregion
@@ -59,26 +39,59 @@ namespace TrustYourEars.Game
             else
             {
                 HandleIncorrectHit(hit.point);
+                // Despawn after a short delay to allow effects to play
+                Invoke(nameof(DespawnTarget), 0.5f);
             }
-
-            // Despawn after a short delay to allow effects to play
-            Invoke(nameof(DespawnTarget), 0.5f);
         }
 
         private void HandleCorrectHit(Vector3 hitPosition)
         {
-            if (ScoreManager.Instance != null)
+            RealTargetHit?.Invoke(this);
+            TargetManager.Instance.correctHitEvent.Post(soundObject);
+
+            float particleDuration = 0f;
+            if (ParticleManager.Instance != null)
             {
-                ScoreManager.Instance.AddCorrectHit(hitPosition);
+                SkinnedMeshRenderer meshRenderer = (transform.childCount > 0) ? transform.GetChild(1).GetComponent<SkinnedMeshRenderer>() : null;
+                particleDuration = ParticleManager.Instance.PlayStarParticlesAtPosition(transform.position, meshRenderer);
+            }
+            
+            StartCoroutine(RespawnSequence(particleDuration));
+        }
+
+        private System.Collections.IEnumerator RespawnSequence(float delay)
+        {
+            // 1. Wait for particles/feedback to finish
+            yield return new WaitForSeconds(delay);
+
+            // 2. Advance condition for the NEXT trial (scheduled by LevelManager), update visual accordingly
+            bool hasNextTrial = true;
+            if (LevelManager.Instance != null)
+            {
+                hasNextTrial = LevelManager.Instance.AdvanceToNextTrialCondition();
+            }
+
+            // 3. Trigger the Spawner (which will read the new condition we just set)
+            if (hasNextTrial && TargetManager.Instance != null)
+            {
+                Debug.Log("Real target hit, triggering respawn sequence.");
+                TargetManager.Instance.RespawnTargets();
+            }
+
+            // 4. Destroy this old target
+            DespawnTarget();
+
+            // 5. Activate the next target identifier text for user guidance
+            if (LevelManager.Instance != null)
+            {
+
             }
         }
 
         private void HandleIncorrectHit(Vector3 hitPosition)
         {
-            if (ScoreManager.Instance != null)
-            {
-                ScoreManager.Instance.AddIncorrectHit(hitPosition);
-            }
+            Debug.Log("Incorrect target hit.");
+            TargetManager.Instance.incorrectHitEvent.Post(soundObject);
             TriggerGlitchEffect();
         }
 
@@ -89,13 +102,12 @@ namespace TrustYourEars.Game
         private void TriggerGlitchEffect()
         {
             // Visual glitch effect for incorrect hit
-            if (visualMeshParent != null)
+            if (visualMesh == null) return;
+
+            Renderer renderer = visualMesh.GetComponent<Renderer>();
+            if (renderer != null)
             {
-                Renderer renderer = visualMeshParent.GetComponent<Renderer>();
-                if (renderer != null)
-                {
-                    StartCoroutine(FlickerEffect(renderer));
-                }
+                StartCoroutine(FlickerEffect(renderer));
             }
         }
 
@@ -116,14 +128,14 @@ namespace TrustYourEars.Game
 
         private void DespawnTarget()
         {
-            if (TargetSpawner.Instance != null)
+            if (TargetManager.Instance != null)
             {
-                TargetSpawner.Instance.RemoveTarget(this);
+                TargetManager.Instance.RemoveTarget(this);
             }
 
-            if (visualMeshParent != null)
+            if (visualMesh != null)
             {
-                Destroy(visualMeshParent);
+                Destroy(visualMesh);
             }
             Destroy(gameObject);
         }

@@ -23,6 +23,8 @@ ShaderVariantCollection:
         passType: 0
       - keywords: SAMPLING_BLUR_FAST
         passType: 0
+      - keywords: SAMPLING_BLUR_MEDIUM UNITY_UI_ALPHACLIP
+        passType: 0
       - keywords: SAMPLING_RGB_SHIFT
         passType: 0
       - keywords: TONE_GRAYSCALE
@@ -33,7 +35,11 @@ ShaderVariantCollection:
         passType: 0
       - keywords: TRANSITION_COLOR_REPLACE TRANSITION_MELT
         passType: 0
+      - keywords: TRANSITION_CUTOFF
+        passType: 0
       - keywords: TRANSITION_FADE
+        passType: 0
+      - keywords: UNITY_UI_ALPHACLIP
         passType: 0
 --- !u!114 &11400000
 MonoBehaviour:

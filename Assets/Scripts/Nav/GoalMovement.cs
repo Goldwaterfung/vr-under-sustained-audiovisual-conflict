@@ -18,21 +18,16 @@ public class GoalMovement : MonoBehaviour
     void OnEnable()
     {
         goal = this.transform;
-    }
-
-    void Start()
-    {
-        if (goal == null || splineContainer == null)
-        {
-            return;
-        }
-
-        // set initial position + rotation
-        UpdateGoalOnSpline(goal);
-
         // start periodic updates
         moveCoroutine = StartCoroutine(UpdatePositionRoutine());
+        
+        if (splineContainer != null)
+        {
+            UpdateGoalOnSpline(goal);
+        }
     }
+
+    // Start is removed as logic is moved to OnEnable for object pooling support
 
     IEnumerator UpdatePositionRoutine()
     {
@@ -53,6 +48,15 @@ public class GoalMovement : MonoBehaviour
                 if (t > 1f) t -= 1f;
             }
 
+            UpdateGoalOnSpline(goal);
+        }
+    }
+
+    public void SetSplineContainer(SplineContainer container)
+    {
+        splineContainer = container;
+        if (goal != null && splineContainer != null)
+        {
             UpdateGoalOnSpline(goal);
         }
     }

@@ -6,6 +6,38 @@ namespace TrustYourEars.Game
 {
     public class VRPlayerController : MonoBehaviour
     {
+        public enum FireOutcome
+        {
+            Miss,
+            HitRealTarget,
+            HitFakeTarget,
+            HitUnknown
+        }
+
+        [Serializable]
+        public readonly struct FireAttempt
+        {
+            public readonly DateTime TimestampUtc;
+            public readonly Transform Controller;
+            public readonly bool RayHit;
+            public readonly FireOutcome Outcome;
+            public readonly Vector3 HitPoint;
+
+            public FireAttempt(DateTime timestampUtc, Transform controller, bool rayHit, FireOutcome outcome, Vector3 hitPoint)
+            {
+                TimestampUtc = timestampUtc;
+                Controller = controller;
+                RayHit = rayHit;
+                Outcome = outcome;
+                HitPoint = hitPoint;
+            }
+        }
+
+        public event Action<Transform> ConfirmPerformed;
+        public event Action<FireAttempt> FireAttempted;
+
+        public Transform ActiveController => activeController;
+
         [Header("Raycast Settings")]
         [SerializeField] private float rayMaxDistance = 50f;
         [SerializeField] private LayerMask aimTargetLayer;
@@ -21,6 +53,12 @@ namespace TrustYourEars.Game
         [SerializeField] private Color rayColorHit = Color.green;
         [SerializeField] private Color rayColorMiss = Color.red;
 
+        [Header("WWise")]
+        [SerializeField] private AK.Wwise.Event shootEvent;
+        [SerializeField] private AK.Wwise.Event lightOnEvent;
+        [SerializeField] private AK.Wwise.Event lightOffEvent;
+
+        [Header("Controller")]
         [SerializeField] private Transform activeController;
 
         #region Input
@@ -30,10 +68,12 @@ namespace TrustYourEars.Game
             {
                 isAimRayActive = true;
                 AimRaycast();
+                lightOnEvent.Post(gameObject);
             }
             else
             {
                 isAimRayActive = false;
+                lightOffEvent.Post(gameObject);
             }
         }
 
@@ -41,15 +81,19 @@ namespace TrustYourEars.Game
         {
             if (isFiring)
             {
-                Debug.Log("FIRRRREEE");
+                shootEvent.Post(gameObject);
                 FireRaycast();
             }
         }
 
         public void OnFire(InputAction.CallbackContext context)
         {
-            if (context.performed) OnFireInput(true);
-            if (context.canceled) OnFireInput(false);
+            if (context.performed)
+            {
+                ConfirmPerformed?.Invoke(activeController);
+                OnFireInput(true);
+                Debug.Log($"OnFire Performed - isFiring: true");
+            }
         }
     
         public void OnAim(InputAction.CallbackContext context)
@@ -176,17 +220,33 @@ namespace TrustYourEars.Game
             // Use SphereCast for more forgiving hit detection
             if (Physics.SphereCast(ray, rayBeamRadius, out RaycastHit hit, rayMaxDistance, fireTargetLayer))
             {
-                FlashRayColor(rayColorHit);
-                TargetScript target = hit.collider.GetComponent<TargetScript>();
-                if (target != null && target.IsRealTarget)
+                TargetScript target = hit.collider.GetComponentInParent<TargetScript>();
+                if (target != null)
                 {
-                    target.OnRaycastHit(hit);
-                    TriggerHapticFeedback();
-                    Debug.Log($"Hit target: {target}");
+                    if (target.IsRealTarget)
+                    {
+                        FireAttempted?.Invoke(new FireAttempt(DateTime.UtcNow, activeController, true, FireOutcome.HitRealTarget, hit.point));
+                        FlashRayColor(rayColorHit);
+                        target.OnRaycastHit(hit);
+                        TriggerHapticFeedback();
+                        Debug.Log($"Hit real target!");
+                    }
+                    else
+                    {
+                        FireAttempted?.Invoke(new FireAttempt(DateTime.UtcNow, activeController, true, FireOutcome.HitFakeTarget, hit.point));
+                        FlashRayColor(rayColorMiss);
+                        target.OnRaycastHit(hit);
+                        Debug.Log($"Hit fake target!");
+                    }
+                }
+                else
+                {
+                    FireAttempted?.Invoke(new FireAttempt(DateTime.UtcNow, activeController, true, FireOutcome.HitUnknown, hit.point));
                 }
             }
             else
             {
+                FireAttempted?.Invoke(new FireAttempt(DateTime.UtcNow, activeController, false, FireOutcome.Miss, Vector3.zero));
                 Debug.Log("Missed!");
             }
         }
@@ -217,15 +277,6 @@ namespace TrustYourEars.Game
                 if (glowMaterial != null)
                 {
                     renderer.material = glowMaterial;
-                }
-                else
-                {
-                    // Create a basic emissive material for glow effect
-                    Material defaultGlow = new Material(Shader.Find("Standard"));
-                    defaultGlow.EnableKeyword("_EMISSION");
-                    defaultGlow.SetColor("_EmissionColor", rayColorIdle * 2f);
-                    defaultGlow.SetColor("_Color", rayColorIdle);
-                    renderer.material = defaultGlow;
                 }
                 
                 renderer.material.color = rayColorIdle;

@@ -1,6 +1,0 @@
-Event	ID	Name			Wwise Object Path	Notes
-	1532327793	Music_TitleScreen			\Default Work Unit\Music\SoundbankSpecific\Music_TitleScreen	
-
-In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
-	165502806	Good Night Lofi Cozy	C:\Users\MRLAB\Documents\1132002 Saw\WwiseProjects\CapturyClient_WwiseProject\.cache\Android\SFX\Good Night Lofi Cozy_D79FB2B7.wem		\Interactive Music Hierarchy\Default Work Unit\Music\Music_TitleScreen\Good Night Lofi Cozy\Good Night Lofi Cozy		28434640
-

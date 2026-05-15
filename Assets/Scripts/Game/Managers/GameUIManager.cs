@@ -1,242 +1,177 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.InputSystem;
 
 namespace TrustYourEars.Game
 {
     public class GameUIManager : MonoBehaviour
     {
+        private bool isScoreMenuActive = false;
+        [SerializeField] private GameObject scorePanel;
+
+        [Header("Main Menu")]
+        [SerializeField] private GameObject mainMenuPanel;
+        [SerializeField] private Button startButton;
+
         [Header("Score Display")]
-        [SerializeField] private TextMeshProUGUI scoreText;
-        [SerializeField] private TextMeshProUGUI livesText;
-        [SerializeField] private TextMeshProUGUI multiplierText;
+        [SerializeField] private TextMeshProUGUI trialText;
         [SerializeField] private TextMeshProUGUI targetMissionText;
         
         [Header("Statistics Display")]
         [SerializeField] private TextMeshProUGUI accuracyText;
         [SerializeField] private TextMeshProUGUI consecutiveHitsText;
-        
-        [Header("Level Info")]
-        [SerializeField] private TextMeshProUGUI levelText;
-        [SerializeField] private TextMeshProUGUI thresholdText;
-        
-        [Header("Bonus Popup")]
-        [SerializeField] private GameObject bonusPopupPrefab;
-        [SerializeField] private Transform bonusPopupParent;
-        [SerializeField] private float bonusPopupDuration = 2f;
-
-        [Header("Floating Score")]
-        [SerializeField] private GameObject floatingScorePrefab;
-        [SerializeField] private Camera mainCamera;
 
         [Header("Level Complete Panel")]
         [SerializeField] private GameObject levelCompletePanel;
         [SerializeField] private TextMeshProUGUI levelCompleteScoreText;
-        [SerializeField] private TextMeshProUGUI levelCompleteAccuracyText;
         [SerializeField] private Button nextLevelButton;
         [SerializeField] private Button restartButton;
-        [SerializeField] private Button mainMenuButton;
 
         [Header("Game Won Panel")]
         [SerializeField] private GameObject gameWonPanel;
 
-        [Header("Game Over Panel")]
-        [SerializeField] private GameObject gameOverPanel;
-        [SerializeField] private Button gameOverRestartButton;
-        [SerializeField] private Button gameOverMainMenuButton;
+        private bool eventsSubscribed = false;
 
-        private void Start()
+        private void SubscribeEvents()
         {
-            // Subscribe to events
-            if (ScoreManager.Instance != null)
-            {
-                ScoreManager.Instance.OnScoreChanged.AddListener(UpdateScore);
-                ScoreManager.Instance.OnLivesChanged.AddListener(UpdateLives);
-                ScoreManager.Instance.OnMultiplierChanged.AddListener(UpdateMultiplier);
-                ScoreManager.Instance.OnBonusAwarded.AddListener(ShowBonusPopup);
-                ScoreManager.Instance.OnGameLost.AddListener(OnGameLost);
-            }
+            if (eventsSubscribed) return;
 
-            if (LevelManager.Instance != null)
+            bool levelManagerFound = LevelManager.Instance != null;
+            bool targetManagerFound = TargetManager.Instance != null;
+
+            if (levelManagerFound)
             {
                 LevelManager.Instance.OnLevelStarted.AddListener(OnLevelStarted);
                 LevelManager.Instance.OnLevelCompleted.AddListener(OnLevelCompleted);
                 LevelManager.Instance.OnAllLevelsCompleted.AddListener(OnGameWon);
             }
 
-            // Setup Buttons
-            if (nextLevelButton != null)
-                nextLevelButton.onClick.AddListener(() => GameManager.Instance.NextLevel());
-            
-            if (restartButton != null)
-                restartButton.onClick.AddListener(() => GameManager.Instance.RestartLevel());
-            
-            if (mainMenuButton != null)
-                mainMenuButton.onClick.AddListener(() => GameManager.Instance.ReturnToMainMenu());
-
-            if (gameOverRestartButton != null)
-                gameOverRestartButton.onClick.AddListener(() => GameManager.Instance.RestartLevel());
-
-            if (gameOverMainMenuButton != null)
-                gameOverMainMenuButton.onClick.AddListener(() => GameManager.Instance.ReturnToMainMenu());
-
-            // Hide panels initially
-            if (levelCompletePanel != null)
-                levelCompletePanel.SetActive(false);
-            if (gameWonPanel != null)
-                gameWonPanel.SetActive(false);
-            if (gameOverPanel != null)
-                gameOverPanel.SetActive(false);
-
-            // Get main camera
-            if (mainCamera == null)
-                mainCamera = Camera.main;
-
-            // Initial update
-            UpdateAllUI();
-        }
-
-        private void OnDestroy()
-        {
-            // Unsubscribe from events
-            if (ScoreManager.Instance != null)
+            if (targetManagerFound)
             {
-                ScoreManager.Instance.OnScoreChanged.RemoveListener(UpdateScore);
-                ScoreManager.Instance.OnLivesChanged.RemoveListener(UpdateLives);
-                ScoreManager.Instance.OnMultiplierChanged.RemoveListener(UpdateMultiplier);
-                ScoreManager.Instance.OnBonusAwarded.RemoveListener(ShowBonusPopup);
-                ScoreManager.Instance.OnGameLost.RemoveListener(OnGameLost);
+                TargetManager.Instance.OnTargetMissionTextUpdated.AddListener(UpdateTargetMissionText);
             }
 
+            if (levelManagerFound && targetManagerFound)
+            {
+                eventsSubscribed = true;
+            }
+        }
+
+        private void UnsubscribeEvents()
+        {
             if (LevelManager.Instance != null)
             {
                 LevelManager.Instance.OnLevelStarted.RemoveListener(OnLevelStarted);
                 LevelManager.Instance.OnLevelCompleted.RemoveListener(OnLevelCompleted);
                 LevelManager.Instance.OnAllLevelsCompleted.RemoveListener(OnGameWon);
             }
+
+            if (TargetManager.Instance != null)
+            {
+                TargetManager.Instance.OnTargetMissionTextUpdated.RemoveListener(UpdateTargetMissionText);
+            }
+            
+            eventsSubscribed = false;
+        }
+
+        private void Start()
+        {
+            SubscribeEvents();
+
+            // Setup Buttons
+            if (startButton != null)
+                startButton.onClick.AddListener(() => { if (GameManager.Instance?.StartGame() ?? false) mainMenuPanel.SetActive(false); });
+            if (nextLevelButton != null)
+                nextLevelButton.onClick.AddListener(() => GameManager.Instance.NextLevel());
+            
+            if (restartButton != null)
+                restartButton.onClick.AddListener(() => GameManager.Instance.RestartLevel());
+
+            UpdateAllUI();
+        }
+
+        private void OnEnable()
+        {
+            // Hide panels initially
+            if (levelCompletePanel != null)
+                levelCompletePanel.SetActive(false);
+            if (gameWonPanel != null)
+                gameWonPanel.SetActive(false);
+
+            // Show main menu/start button
+            if (mainMenuPanel != null && GameManager.Instance != null)
+            {
+                mainMenuPanel.SetActive(true);
+            }
+
+            // Initial update
+            UpdateAllUI();
+        }
+
+        private void OnDisable()
+        {
+            UnsubscribeEvents();
         }
 
         private void Update()
         {
-            // Update accuracy and consecutive hits in real-time
-            UpdateStatistics();
+            // Keep HUD updated in real-time (trial/condition only).
+            UpdateExperimentHUD();
         }
 
         #region UI Updates
 
         private void UpdateAllUI()
         {
-            UpdateScore(ScoreManager.Instance != null ? ScoreManager.Instance.CurrentScore : 0);
-            UpdateLives(ScoreManager.Instance != null ? ScoreManager.Instance.CurrentLives : 5);
-            UpdateMultiplier(ScoreManager.Instance != null ? ScoreManager.Instance.CurrentMultiplier : 1f);
-            UpdateStatistics();
+            UpdateExperimentHUD();
         }
 
-        private void UpdateScore(int score)
+        private void UpdateExperimentHUD()
         {
-            if (scoreText != null)
+            int trial = (LevelManager.Instance != null) ? LevelManager.Instance.GetCurrentTrialNumber1Based() : -1;
+            int total = (LevelManager.Instance != null) ? LevelManager.Instance.GetTotalTrialCount() : -1;
+            var condition = (LevelManager.Instance != null && LevelManager.Instance.GetCurrentLevelData() != null)
+                ? LevelManager.Instance.GetCurrentLevelData().experimentalCondition
+                : ExperimentalCondition.Congruent;
+
+            if (trialText != null)
             {
-                scoreText.text = $"Score: {score}";
+                trialText.text = (trial > 0 && total > 0) ? $"{trial}/{total}" : "N/A";
             }
+
+            if (accuracyText != null) accuracyText.text = string.Empty;
+            if (consecutiveHitsText != null) consecutiveHitsText.text = string.Empty;
         }
 
-        private void UpdateLives(int lives)
-        {
-            if (livesText != null)
-            {
-                livesText.text = $"Lives: {lives}";
-                if (lives <= 1) livesText.color = Color.red;
-                else livesText.color = Color.white;
-            }
-        }
-
-        private void UpdateMultiplier(float multiplier)
-        {
-            if (multiplierText != null)
-            {
-                multiplierText.text = $"x{multiplier:F1}";
-                
-                // Color code multiplier
-                if (multiplier >= 2.5f)
-                    multiplierText.color = Color.red;
-                else if (multiplier >= 2.0f)
-                    multiplierText.color = Color.yellow;
-                else if (multiplier >= 1.5f)
-                    multiplierText.color = Color.green;
-                else
-                    multiplierText.color = Color.white;
-            }
-        }
-
-        private void UpdateStatistics()
-        {
-            if (ScoreManager.Instance == null) return;
-
-            if (accuracyText != null)
-            {
-                float accuracy = ScoreManager.Instance.GetAccuracy();
-                accuracyText.text = $"Accuracy: {accuracy:F1}%";
-            }
-
-            if (consecutiveHitsText != null)
-            {
-                int consecutive = ScoreManager.Instance.ConsecutiveHits;
-                consecutiveHitsText.text = $"Streak: {consecutive}";
-            }
-        }
-
-        public void UpdateTargetMission(string targetIdentifier)
+        public void UpdateTargetMissionText(Animal targetIdentifier)
         {
             if (targetMissionText != null)
             {
-                targetMissionText.text = $"Find the {targetIdentifier}!";
+                switch (targetIdentifier)
+                {
+                    case Animal.Dog:
+                        targetMissionText.text = "Find Dog!";
+                        break;
+                    case Animal.Cat:
+                        targetMissionText.text = "Find Cat!";
+                        break;
+                    case Animal.Chicken:
+                        targetMissionText.text = "Find Chicken!";
+                        break;
+                    case Animal.Deer:
+                        targetMissionText.text = "Find Deer!";
+                        break;
+                    case Animal.Tiger:
+                        targetMissionText.text = "Find Tiger!";
+                        break;
+                }
             }
         }
 
         #endregion
 
         #region Bonus Popup
-
-        private void ShowBonusPopup(int points, string bonusType)
-        {
-            if (bonusPopupPrefab == null || bonusPopupParent == null) return;
-
-            GameObject popup = Instantiate(bonusPopupPrefab, bonusPopupParent);
-            TextMeshProUGUI popupText = popup.GetComponent<TextMeshProUGUI>();
-            
-            if (popupText != null)
-            {
-                popupText.text = $"{bonusType}\n+{points}";
-            }
-
-            Destroy(popup, bonusPopupDuration);
-            Debug.Log($"Bonus Popup: {bonusType} +{points}");
-        }
-
-        public void ShowFloatingScore(Vector3 worldPosition, int points)
-        {
-            if (floatingScorePrefab == null || mainCamera == null) return;
-
-            // Convert world position to screen position
-            Vector3 screenPos = mainCamera.WorldToScreenPoint(worldPosition);
-            
-            GameObject floatingScore = Instantiate(floatingScorePrefab, transform);
-            RectTransform rectTransform = floatingScore.GetComponent<RectTransform>();
-            
-            if (rectTransform != null)
-            {
-                rectTransform.position = screenPos;
-            }
-
-            TextMeshProUGUI scoreText = floatingScore.GetComponent<TextMeshProUGUI>();
-            if (scoreText != null)
-            {
-                scoreText.text = points > 0 ? $"+{points}" : $"{points}";
-                scoreText.color = points > 0 ? Color.green : Color.red;
-            }
-
-            Destroy(floatingScore, 1.5f);
-        }
 
         #endregion
 
@@ -249,16 +184,8 @@ namespace TrustYourEars.Game
                 levelCompletePanel.SetActive(false);
             if (gameWonPanel != null)
                 gameWonPanel.SetActive(false);
-            if (gameOverPanel != null)
-                gameOverPanel.SetActive(false);
 
-            if (levelText != null)
-                levelText.text = $"Level {levelData.levelNumber}";
-            
-            if (thresholdText != null)
-                thresholdText.text = $"Goal: {levelData.scoreThreshold}";
-
-            UpdateTargetMission(levelData.targetIdentifier);
+            UpdateTargetMissionText(LevelManager.Instance.GetCurrentLevelData().currentTargetIdentifier);
         }
 
         private void OnLevelCompleted()
@@ -267,11 +194,8 @@ namespace TrustYourEars.Game
             {
                 levelCompletePanel.SetActive(true);
                 
-                if (levelCompleteScoreText != null && ScoreManager.Instance != null)
-                    levelCompleteScoreText.text = $"Score: {ScoreManager.Instance.CurrentScore}";
-                
-                if (levelCompleteAccuracyText != null && ScoreManager.Instance != null)
-                    levelCompleteAccuracyText.text = $"Accuracy: {ScoreManager.Instance.GetAccuracy():F1}%";
+                if (levelCompleteScoreText != null)
+                    levelCompleteScoreText.text = "Session segment complete.";
             }
         }
 
@@ -288,19 +212,21 @@ namespace TrustYourEars.Game
             }
         }
 
-        private void OnGameLost()
+        // GameOver panel is not used in experiment-first flow.
+
+        #endregion
+
+        # region Control UI Panels
+
+        public void OnEnableMenu(InputAction.CallbackContext context)
         {
-            if (gameOverPanel != null)
+            if (context.performed)
             {
-                gameOverPanel.SetActive(true);
-            }
-            
-            if (levelCompletePanel != null)
-            {
-                levelCompletePanel.SetActive(false);
+                isScoreMenuActive = !isScoreMenuActive;
+                scorePanel.SetActive(isScoreMenuActive);
             }
         }
 
-        #endregion
+        # endregion
     }
 }
