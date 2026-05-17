@@ -68,7 +68,7 @@
     },
     "com.meta.xr.sdk.haptics": {
       "version": "81.0.0",
-      "depth": 1,
+      "depth": 0,
       "source": "registry",
       "dependencies": {
         "com.meta.xr.sdk.core": "81.0.0"

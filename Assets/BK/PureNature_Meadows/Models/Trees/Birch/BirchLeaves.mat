@@ -19,6 +19,7 @@ Material:
   - _HIDEHARDANGLES_ON
   - _MICROWINDCHANNEL_B
   - _MICROWIND_R
+  - _RECEIVESHADOWS_OFF
   - _USEDITHER_ON
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 1
@@ -136,6 +137,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _AlphaClipThreshold: 0.5
     - _AlphaCutoff: 0.5
     - _BaseWind: 2
     - _BaseWindChannel: 0

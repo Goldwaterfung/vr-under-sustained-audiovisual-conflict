@@ -32,8 +32,8 @@ MonoBehaviour:
   enableNSCConfig: 1
   securityXmlPath: 
   horizonOsSdkEnabled: 0
-  minHorizonOsSdkVersion: 68
-  targetHorizonOsSdkVersion: 74
+  minHorizonOsSdkVersion: 60
+  targetHorizonOsSdkVersion: 81
   skipUnneededShaders: 0
   enableIL2CPPLTO: 0
   removeGradleManifest: 1
@@ -41,7 +41,7 @@ MonoBehaviour:
   requiresSystemKeyboard: 0
   experimentalFeaturesEnabled: 0
   insightPassthroughEnabled: 0
-  _insightPassthroughSupport: 1
+  _insightPassthroughSupport: 0
   isPassthroughCameraAccessEnabled: 0
   _processorFavor: 0
   systemSplashScreen: {fileID: 0}

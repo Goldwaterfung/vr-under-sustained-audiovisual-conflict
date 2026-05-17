@@ -38,7 +38,7 @@ MonoBehaviour:
     ParentPath: Master-Mixer Hierarchy\Default Work Unit
     guid: 29c1b8ea6ae96444a1ca99ed624c457d
     GuidInternal: 
-    m_lastTime: -8584252829238514175
+    m_lastTime: -8584227530794440688
     List:
     - name: Ambisonic
       guid: cc6f564a167f744185e9921bc7edc13e
@@ -83,7 +83,7 @@ MonoBehaviour:
     ParentPath: SoundBanks\Default Work Unit
     guid: 558db1c4ae0573459601f4f624e00035
     GuidInternal: 
-    m_lastTime: -8584258625059775870
+    m_lastTime: -8584227544132014688
     List:
     - name: Main
       guid: 8c99c08759a7d1419d2b65b88d690a5b
@@ -111,7 +111,7 @@ MonoBehaviour:
     ParentPath: Events\Default Work Unit
     guid: bba36efba1de494e8c92bec148e28ed6
     GuidInternal: 
-    m_lastTime: -8584258625059745544
+    m_lastTime: -8584227544192539349
     List:
     - name: Animals
       guid: 72cece312500d741a570ba529bfdaf2e
@@ -375,6 +375,23 @@ MonoBehaviour:
       maxAttenuation: 16
       maxDuration: 5
       minDuration: 4
+    - name: Play_die_with_a_smile_official_music_video
+      guid: 97b586bf29e1324c95630f93c67b454b
+      id: 2280095402
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: bba36efba1de494e8c92bec148e28ed6
+      - ElementName: Play_die_with_a_smile_official_music_video
+        ObjectType: 3
+        guid: 97b586bf29e1324c95630f93c67b454b
+      Path: Events\Default Work Unit\Play_die_with_a_smile_official_music_video
+      maxAttenuation: 0
+      maxDuration: 252.29643
+      minDuration: 252.29643
     - name: Play_Dog_Bark
       guid: 1b44679d231fdc4191dd021be29005ca
       id: 2632436053
@@ -722,8 +739,22 @@ MonoBehaviour:
     ParentPath: Game Parameters\Default Work Unit
     guid: 51cc20862322a443943bd43a706da4d6
     GuidInternal: 
-    m_lastTime: -8584258651816348726
+    m_lastTime: -8584227530794495777
     List:
+    - name: BypassDecode
+      guid: a98b0425daba384db0415716f4de804f
+      id: 981400319
+      PathAndIcons:
+      - ElementName: Game Parameters
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 51cc20862322a443943bd43a706da4d6
+      - ElementName: BypassDecode
+        ObjectType: 13
+        guid: a98b0425daba384db0415716f4de804f
+      Path: Game Parameters\Default Work Unit\BypassDecode
     - name: DecodeMethod
       guid: e1070a8af46c5f48aaed935c24f6d825
       id: 2959836148
@@ -808,9 +839,9 @@ MonoBehaviour:
     GuidInternal: 
     m_lastTime: -8584349501930753566
     List: []
-  ExpandedFileSystemItemIds: 010000000200000003000000050000000600000007000000080000000a0000000c0000001600000018000000190000001e0000002b000000a0000000b0000000a8010000a9010000aa010000a4020000c7020000c8020000c902000075190000
-  ExpandedWaapiItemIds: 0100000003000000050000000600000007000000080000000a0000000e0000000f0000001600000018000000190000001e0000002b000000a0000000b0000000a8010000a9010000aa010000a4020000c7020000c8020000c902000075190000
-  AutoSyncSelection: 1
+  ExpandedFileSystemItemIds: 
+  ExpandedWaapiItemIds: 
+  AutoSyncSelection: 0
   autoPopulateEnabled: 1
   currentDataSource: 0
   CurrentPluginConfig: 

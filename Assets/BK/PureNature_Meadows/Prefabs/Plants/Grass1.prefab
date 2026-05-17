@@ -57,12 +57,20 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: edd7505ab0c4422da541b4a8fb48fda9, type: 3}
+      propertyPath: m_StaticShadowCaster
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: edd7505ab0c4422da541b4a8fb48fda9, type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: 9666eb27383046aa8ce053a6212a9d8c, type: 2}
     - target: {fileID: 919132149155446097, guid: edd7505ab0c4422da541b4a8fb48fda9, type: 3}
       propertyPath: m_Name
       value: Grass1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: edd7505ab0c4422da541b4a8fb48fda9, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
