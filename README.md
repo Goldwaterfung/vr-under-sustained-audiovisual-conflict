@@ -1,6 +1,6 @@
 # Measuring Visual Capture in Virtual Reality under Sustained Audiovisual Conflict with Third-Order Ambisonics
 
-This repository contains the Unity VR experiment implementation, spatial audio decoding pipeline, raw research dataset, and data analysis scripts for investigating visual capture and spatial correction dynamics under active cross-modal conflict.
+This repository contains the Unity VR experiment implementation, spatial audio decoding pipeline, raw research dataset, and data analysis scripts for research paper "Measuring Visual Capture in Virtual Reality under Sustained Audiovisual Conflict with Third-Order Ambisonics" accepted by IEEE International Conference on Virtual Reality 2026.
 
 ---
 
