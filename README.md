@@ -29,26 +29,7 @@ The experiment consists of **5 practice trials** (Congruent) followed by **60 ma
 
 ---
 
-## 3. Mathematical Metrics & Definitions
-
-All directional metrics are computed using spherical coordinates (Azimuth $\theta \in [-180^\circ, 180^\circ]$, Elevation $\phi$) in `MetricsCalculator.cs` and `GreatCircle.cs`:
-
-1. **Great-Circle Angular Error ($\Delta\sigma$)**:
-   $$\Delta\sigma = \arccos\left(\sin\phi_{\text{Target}}\sin\phi_{\text{Hand}} + \cos\phi_{\text{Target}}\cos\phi_{\text{Hand}}\cos(\theta_{\text{Target}}-\theta_{\text{Hand}})\right)$$
-
-2. **Visual Bias Index (VBI)**:
-   $$\text{VBI} = \frac{\Delta\sigma_{\text{Target}} - \Delta\sigma_{\text{Decoy}}}{\Delta\sigma_{\text{Target}} + \Delta\sigma_{\text{Decoy}}}$$
-   *Positive VBI indicates responses drawn towards the visual decoy; negative VBI indicates responses towards the sound source.*
-
-3. **Front-Back Confusion (FBC)**:
-   Flagged when hand pointing lands in the opposite hemisphere relative to the target ($\text{sgn}(\cos\theta_{\text{Target}}) \neq \text{sgn}(\cos\theta_{\text{Hand}})$) within a $30^\circ$ tolerance of the mirrored azimuth $\theta_{\text{Mirror}} = \text{wrap180}(180^\circ - \theta_{\text{Target}})$.
-
-4. **Head-Hand Dissociation ($D$)**:
-   Great-circle angular distance between HMD forward direction and controller pointing beam direction at the snapshot moment.
-
----
-
-## 4. Codebase Structure
+## 3. Codebase Structure
 
 ```
 vr-under-sustained-audiovisual-conflict/
@@ -81,7 +62,7 @@ vr-under-sustained-audiovisual-conflict/
 
 ---
 
-## 5. Data Logging Format
+## 4. Data Logging Format
 
 Sessions are logged automatically to `Assets/ResearchData/Participant_P000/Session_<Timestamp>/`:
 
@@ -98,7 +79,7 @@ Contains detailed attempt history for each trial, recording all individual point
 
 ---
 
-## 6. Analysis & Reproduction
+## 5. Analysis & Reproduction
 
 Statistical analysis and visualization figures are produced using Python:
 
