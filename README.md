@@ -1,3 +1,5 @@
+<div align="center">
+
 # Measuring Visual Capture in Virtual Reality under Sustained Audiovisual Conflict with Third-Order Ambisonics
 
 **VR Research Project: Spatial Audio & Behavioral Analysis**  
@@ -12,17 +14,23 @@
 
 This repository contains the Unity VR experiment implementation, raw research dataset, and data analysis scripts for the research paper. *(Note: The Ambisonics audio decoder is not included in this public repository. Please contact me directly if you are interested in the spatial audio decoding pipeline.)*
 
+</div>
+
+---
+
+Imagine stepping into virtual reality: a distinct sound echoes off to your left, but an intriguing visual flash draws your eyes to the right. In that split second of sensory conflict, **which sense does your brain trust—what you hear, or what you see?**
+
+As spatial computing and mixed reality merge digital graphics with physical spaces, understanding how humans navigate sensory conflicts is critical. This project explores the boundary between sight and sound when virtual worlds intentionally pull them apart.
+
 ---
 
 ## 1. Executive Summary
 
-* **The Motivation:** The spatial world is no longer strictly physical. As smart glasses and mixed-reality hardware become increasingly portable, we will live in a digital spatial world that can be designed digitally.
-* **The Core Question:** In Virtual Reality, if you hear a sound to your left but see a distraction to your right, which sense does your brain trust?
-
-* **What We Built:** A custom VR experimental platform featuring 16-channel high-definition 3D audio and a decoupled tracking system that measures exactly where users look versus where they point.
-* **The Discovery:** Vision strongly overrides auditory localization. When a visual decoy is placed 60–65 degrees away from the actual sound source, users' initial spatial judgments are pulled almost entirely toward the visual object, completely overriding crystal-clear 3D audio.
-* **The Cost:** Fighting a visual distraction is mentally taxing, slowing user reaction times down by over 1.6 seconds.
-* **The Takeaway:** VR developers cannot rely on high-fidelity audio alone to guide users. If the visuals are confusing or misaligned, the user's brain will default to the visuals and disrupt immersion.
+* **The Driven Question:** When visual and auditory cues contradict each other in virtual reality, can high-fidelity 3D spatial audio effectively guide human attention, or does vision override sound?
+* **The Setup:** We designed a VR experimental platform featuring 16-channel high-definition 3D spatial audio (Third-Order Ambisonics) paired with a decoupled motion-tracking system that measures where users look versus where they point.
+* **The Discovery (*Visual Capture*):** Vision overwhelmingly dominates. When a visual decoy is placed 60°–65° away from the actual sound source, users' initial spatial judgments are pulled almost entirely toward the visual object, overriding crystal-clear 3D audio.
+* **The Human Cost:** Fighting visual distractions is mentally taxing. Resolving this sensory clash significantly slowed user reaction times by **over 1.6 seconds**.
+* **The Core Takeaway:** High-fidelity audio alone cannot rescue a visually confusing or misaligned VR experience. When sight and sound conflict, the human brain defaults to vision at the expense of speed, cognitive load, and immersion.
 
 ---
 
