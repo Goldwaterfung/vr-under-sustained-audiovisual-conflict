@@ -8,7 +8,7 @@
 ![Wwise](https://img.shields.io/badge/Wwise-Spatial%20Audio-red)
 ![Python](https://img.shields.io/badge/Python-3.10+-green?logo=python)
 
-[English](file:///Users/goldenfung/Documents/vr-under-sustained-audiovisual-conflict/README.md) | [简体中文](file:///Users/goldenfung/Documents/vr-under-sustained-audiovisual-conflict/README.zh-CN.md) | [繁體中文](file:///Users/goldenfung/Documents/vr-under-sustained-audiovisual-conflict/README.zh-TW.md) | [日本語](file:///Users/goldenfung/Documents/vr-under-sustained-audiovisual-conflict/README.ja.md) | [한국어](file:///Users/goldenfung/Documents/vr-under-sustained-audiovisual-conflict/README.ko.md)
+[English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
 本リポジトリには、研究論文に対応する Unity VR 実験の実装、生の研究データセット、およびデータ分析スクリプトが含まれています。*(注: Ambisonics オーディオデコーダーはこの公開リポジトリには含まれていません。立体音響デコーディングパイプラインに関心がある場合は、直接ご連絡ください。)*
 

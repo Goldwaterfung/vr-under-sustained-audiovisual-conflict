@@ -8,7 +8,7 @@
 ![Wwise](https://img.shields.io/badge/Wwise-Spatial%20Audio-red)
 ![Python](https://img.shields.io/badge/Python-3.10+-green?logo=python)
 
-[English](file:///Users/goldenfung/Documents/vr-under-sustained-audiovisual-conflict/README.md) | [简体中文](file:///Users/goldenfung/Documents/vr-under-sustained-audiovisual-conflict/README.zh-CN.md) | [繁體中文](file:///Users/goldenfung/Documents/vr-under-sustained-audiovisual-conflict/README.zh-TW.md) | [日本語](file:///Users/goldenfung/Documents/vr-under-sustained-audiovisual-conflict/README.ja.md) | [한국어](file:///Users/goldenfung/Documents/vr-under-sustained-audiovisual-conflict/README.ko.md)
+[English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
 本仓库包含该研究论文的 Unity VR 实验实现、原始研究数据集和数据分析脚本。*(注：本公开仓库不包含 Ambisonics 音频解码器。如果您对空间音频解码流水线感兴趣，请直接与我联系。)*
 

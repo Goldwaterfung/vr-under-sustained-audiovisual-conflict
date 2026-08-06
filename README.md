@@ -8,7 +8,7 @@
 ![Wwise](https://img.shields.io/badge/Wwise-Spatial%20Audio-red)
 ![Python](https://img.shields.io/badge/Python-3.10+-green?logo=python)
 
-[English](file:///Users/goldenfung/Documents/vr-under-sustained-audiovisual-conflict/README.md) | [简体中文](file:///Users/goldenfung/Documents/vr-under-sustained-audiovisual-conflict/README.zh-CN.md) | [繁體中文](file:///Users/goldenfung/Documents/vr-under-sustained-audiovisual-conflict/README.zh-TW.md) | [日本語](file:///Users/goldenfung/Documents/vr-under-sustained-audiovisual-conflict/README.ja.md) | [한국어](file:///Users/goldenfung/Documents/vr-under-sustained-audiovisual-conflict/README.ko.md)
+[English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
 This repository contains the Unity VR experiment implementation, raw research dataset, and data analysis scripts for the research paper. *(Note: The Ambisonics audio decoder is not included in this public repository. Please contact me directly if you are interested in the spatial audio decoding pipeline.)*
 
