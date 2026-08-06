@@ -1,18 +1,92 @@
 # Measuring Visual Capture in Virtual Reality under Sustained Audiovisual Conflict with Third-Order Ambisonics
 
-This repository contains the Unity VR experiment implementation, spatial audio decoding pipeline, raw research dataset, and data analysis scripts for research paper "Measuring Visual Capture in Virtual Reality under Sustained Audiovisual Conflict with Third-Order Ambisonics" accepted by IEEE International Conference on Virtual Reality 2026.
+**VR Research Project: Spatial Audio & Behavioral Analysis**  
+*Accepted by IEEE International Conference on Virtual Reality 2026*
+
+![Unity](https://img.shields.io/badge/Unity-2022.3+-black?logo=unity)
+![C#](https://img.shields.io/badge/C%23-DotNet-blue?logo=csharp)
+![Wwise](https://img.shields.io/badge/Wwise-Spatial%20Audio-red)
+![Python](https://img.shields.io/badge/Python-3.10+-green?logo=python)
+
+This repository contains the Unity VR experiment implementation, spatial audio decoding pipeline, raw research dataset, and data analysis scripts for the research paper.
 
 ---
 
-## 1. Project Overview
+## 1. Executive Summary
+
+* **The Motivation:** The spatial world is no longer strictly physical. As smart glasses and mixed-reality hardware become increasingly portable, we will live in a digital spatial world that can be designed digitally.
+* **The Core Question:** In Virtual Reality, if you hear a sound to your left but see a distraction to your right, which sense does your brain trust?
+
+* **What We Built:** A custom VR experimental platform featuring 16-channel high-definition 3D audio and a decoupled tracking system that measures exactly where users look versus where they point.
+* **The Discovery:** Vision strongly overrides auditory localization. When a visual decoy is placed 60–65 degrees away from the actual sound source, users' initial spatial judgments are pulled almost entirely toward the visual object, completely overriding crystal-clear 3D audio.
+* **The Cost:** Fighting a visual distraction is mentally taxing, slowing user reaction times down by over 1.6 seconds.
+* **The Takeaway:** VR developers cannot rely on high-fidelity audio alone to guide users. If the visuals are confusing or misaligned, the user's brain will default to the visuals and disrupt immersion.
+
+---
+
+## 2. Experimental Apparatus & Data Pipeline
+
+### Research Environment
+* **VR Experimental Platform (Unity 3D):** Orchestrates condition randomization, trial progression, and 6DoF decoupled tracking.
+* **Spatial Audio Rendering (Wwise):** Generates the 16-channel Third-Order Ambisonics auditory baseline.
+* **Data Collection System:** Custom telemetry for synchronized micro-attempt tracking and macro-trial summaries.
+* **Statistical Analysis (Python):** Automated pipeline for significance testing and data visualization.
+
+### Repository Organization
+
+```text
+vr-under-sustained-audiovisual-conflict/
+├── Assets/
+│   ├── ResearchData/                   # Raw participant session logs (P000/Session_*)
+│   │   └── Participant_P000/
+│   │       └── Session_YYYYMMDD_HHMMSS/
+│   │           ├── trials.csv          # Macro trial-level summary records
+│   │           └── trials.jsonl        # Micro attempt-by-attempt trajectories
+│   └── Scripts/
+│       ├── Experiment/                 # Experiment tracking & logging metrics
+│       │   ├── [ExperimentTrackingManager.cs](file:///Users/goldenfung/Documents/vr-under-sustained-audiovisual-conflict/Assets/Scripts/Experiment/ExperimentTrackingManager.cs)  # Main data orchestration hub
+│       │   ├── Logging/                # CsvTrialWriter, JsonlTrialWriter, ExperimentLogger
+│       │   ├── Math/                   # SphericalAngles, SphericalUtil, GreatCircle
+│       │   ├── Metrics/                # MetricsCalculator (AngularError, VBI, FBC)
+│       │   └── Tracking/               # HeadTracker, HandPointer
+│       ├── Game/                       # Trial progression & VR interactions
+│       │   ├── Managers/               # LevelManager (trial schedule, lighting)
+│       │   ├── Player/                 # VRPlayerController (SphereCast ray beam, trigger inputs)
+│       │   └── Target/                 # TargetManager (spawning rules for 3 conditions)
+│       ├── Nav/                        # Locomotion & dynamic sound offset calculation
+│       │   ├── [Nav Loop.cs](file:///Users/goldenfung/Documents/vr-under-sustained-audiovisual-conflict/Assets/Scripts/Nav/Nav%20Loop.cs)             # Incongruent 60°-65° dynamic sound emitter rotation
+│       │   └── GoalMovement.cs         # Spline movement
+│       └── Sound/                      # Spatial audio middleware (Wwise) triggers
+│           ├── DirectTrigger.cs        # Wwise animal audio event posting
+│           └── EnableDecode.cs         # Spatial Ambisonics decoding toggles
+├── data_analysis_pipeline/
+│   └── [analyze_data.py](file:///Users/goldenfung/Documents/vr-under-sustained-audiovisual-conflict/data_analysis_pipeline/analyze_data.py)                 # Data aggregation & statistical plotting pipeline
+```
+
+### Data Collection Format
+
+Sessions are logged automatically to `Assets/ResearchData/Participant_P000/Session_<Timestamp>/`:
+
+#### `trials.csv`
+Contains aggregated single-trial metrics:
+- `TrialID`, `Condition` (`Congruent`, `Incongruent`, `AudioOnly`)
+- `Response_Time_ms`, `Trial_Success`
+- `Target_Azimuth_deg`, `Target_Elevation_deg`, `Decoy_Azimuth_deg`, `Decoy_Elevation_deg`
+- `Head_Azimuth_AtClick_deg`, `Hand_Azimuth_deg`, `Hand_Elevation_deg`
+- `Angular_Error_deg`, `Visual_Bias_Index`, `Front_Back_Confusion`, `Head_Hand_Dissociation_deg`
+
+#### `trials.jsonl`
+Contains detailed attempt history for each trial, recording all individual pointing attempts (`AttemptsAllowed = 3`) to capture within-trial spatial correction trajectories.
+
+---
+
+## 3. Scientific Rigor & Paradigm
 
 In Virtual Reality (VR), visual cues frequently dominate spatial auditory localization (the ventriloquism effect). This project examines whether visual capture persists when the auditory scene is rendered using high-fidelity **Third-Order Ambisonics** (16 channels), and measures how participants correct spatial judgments over repeated response attempts.
 
 To measure capture without prematurely eroding the conflict state, the project implements a **Decoupled Tracking Paradigm**, where participants maintain head orientation toward a visual decoy while reporting their perceived sound direction independently via a hand-held VR controller pointer.
 
----
-
-## 2. Experimental Paradigm & Conditions
+### Experimental Conditions
 
 The experiment consists of **5 practice trials** (Congruent) followed by **60 main trials** (20 trials per condition, randomized using a Fisher–Yates shuffle).
 
@@ -23,72 +97,30 @@ The experiment consists of **5 practice trials** (Congruent) followed by **60 ma
 | **Audio-only** | Hidden (Renderers Off) | Target Animal Sound | N/A (Pure Audio) | Ambient Dark ($0$ lx) |
 
 ### Decoupled Tracking Mechanics
-- **Head Vector ($\theta_{\text{Head}}, \phi_{\text{Head}}$)**: Sampled continuously from the HMD forward direction (`HeadTracker.cs`). Serves as a proxy for visual gaze orientation toward the visual target/decoy.
-- **Hand Vector ($\theta_{\text{Hand}}, \phi_{\text{Hand}}$)**: Captured from the active VR controller pointing beam (`HandPointer.cs`) at the moment of trigger confirm (`OnConfirm`).
-- **Conflict Maintenance**: In Incongruent trials, `NavLoop.cs` dynamically rotates the Wwise sound emitter position around the player camera relative to the visual agent by a randomized $60^\circ\text{--}65^\circ$ Y-axis angle (`UpdateIncongruentSoundPosition()`). This keeps the conflict active regardless of target movement.
+- **Head Vector ($\theta_{\text{Head}}, \phi_{\text{Head}}$)**: Sampled continuously from the HMD forward direction. Serves as a proxy for visual gaze orientation toward the visual target/decoy.
+- **Hand Vector ($\theta_{\text{Hand}}, \phi_{\text{Hand}}$)**: Captured from the active VR controller pointing beam at the moment of trigger confirm.
+- **Conflict Maintenance**: In Incongruent trials, the system dynamically rotates the Wwise sound emitter position around the player camera relative to the visual agent by a randomized $60^\circ\text{--}65^\circ$ Y-axis angle. This keeps the conflict active regardless of target movement.
+
+### Quantitative Findings
+
+- **Visual Capture**: Incongruent visual cues inflate first-attempt angular error to median $60.35^\circ$ ($\text{VBI} = 0.738$), compared to $6.90^\circ$ in Congruent trials ($p < 0.001$).
+  * **Takeaway:** Visual targets heavily overpower sound localization on first glance.
+- **Cognitive Overhead**: Reaction times are significantly longer in Incongruent ($6235 \text{ ms}$) and Audio-only ($6454 \text{ ms}$) trials than Congruent ($4592 \text{ ms}$).
+  * **Takeaway:** Resisting visual distractions or localizing without a visual anchor slows users down significantly.
+- **Heterogeneous Correction**: Only Incongruent trials yield a statistically significant first-to-final angular error reduction (median drop from $60.68^\circ$ to $38.17^\circ$).
+  * **Takeaway:** Over repeated attempts, users can partially correct their mistakes and re-align their spatial judgment.
+- **Auditory Baseline Stability**: Front-back confusion rate is $< 0.3\%$ across all conditions.
+  * **Takeaway:** Third-order Ambisonics provides a robust auditory baseline without front-back ambiguity, proving errors were due to visual bias, not poor audio quality.
 
 ---
 
-## 3. Codebase Structure
+## 4. Conclusion & Reproduction
 
-```
-vr-under-sustained-audiovisual-conflict/
-├── Assets/
-│   ├── ResearchData/                   # Raw participant session logs (P000/Session_*)
-│   │   └── Participant_P000/
-│   │       └── Session_YYYYMMDD_HHMMSS/
-│   │           ├── trials.csv          # Macro trial-level summary records
-│   │           └── trials.jsonl        # Micro attempt-by-attempt trajectories
-│   └── Scripts/
-│       ├── Experiment/                 # Experiment tracking & logging metrics
-│       │   ├── ExperimentTrackingManager.cs  # Main data orchestration hub
-│       │   ├── Logging/                # CsvTrialWriter, JsonlTrialWriter, ExperimentLogger
-│       │   ├── Math/                   # SphericalAngles, SphericalUtil, GreatCircle
-│       │   ├── Metrics/                # MetricsCalculator (AngularError, VBI, FBC)
-│       │   └── Tracking/               # HeadTracker, HandPointer
-│       ├── Game/                       # Trial progression & VR interactions
-│       │   ├── Managers/               # LevelManager (trial schedule, lighting)
-│       │   ├── Player/                 # VRPlayerController (SphereCast ray beam, trigger inputs)
-│       │   └── Target/                 # TargetManager (spawning rules for 3 conditions)
-│       ├── Nav/                        # Locomotion & dynamic sound offset calculation
-│       │   ├── Nav Loop.cs             # Incongruent 60°-65° dynamic sound emitter rotation
-│       │   └── GoalMovement.cs         # Spline movement
-│       └── Sound/                      # Spatial audio middleware (Wwise) triggers
-│           ├── DirectTrigger.cs        # Wwise animal audio event posting
-│           └── EnableDecode.cs         # Spatial Ambisonics decoding toggles
-├── data_analysis_pipeline/
-│   └── analyze_data.py                 # Data aggregation & statistical plotting pipeline
-```
+**Impact on VR/AR UX Design:** High-fidelity 3D audio alone cannot protect users from visual distraction in VR. Cross-modal consistency (aligning visual elements with 3D audio zones) is essential for immersive user experience. Conflicting or misaligned visual elements will hijack user attention and cause severe interaction delays.
 
----
-
-## 4. Data Logging Format
-
-Sessions are logged automatically to `Assets/ResearchData/Participant_P000/Session_<Timestamp>/`:
-
-### `trials.csv`
-Contains aggregated single-trial metrics:
-- `TrialID`, `Condition` (`Congruent`, `Incongruent`, `AudioOnly`)
-- `Response_Time_ms`, `Trial_Success`
-- `Target_Azimuth_deg`, `Target_Elevation_deg`, `Decoy_Azimuth_deg`, `Decoy_Elevation_deg`
-- `Head_Azimuth_AtClick_deg`, `Hand_Azimuth_deg`, `Hand_Elevation_deg`
-- `Angular_Error_deg`, `Visual_Bias_Index`, `Front_Back_Confusion`, `Head_Hand_Dissociation_deg`
-
-### `trials.jsonl`
-Contains detailed attempt history for each trial, recording all individual pointing attempts (`AttemptsAllowed = 3`) to capture within-trial spatial correction trajectories.
-
----
-
-## 5. Analysis & Reproduction
-
+**Reproducing the Analysis:**
 Statistical analysis and visualization figures are produced using Python:
 
 ```bash
 python data_analysis_pipeline/analyze_data.py
 ```
-
-### Main Research Findings
-- **Visual Capture**: Incongruent visual cues inflate first-attempt angular error to median $60.35^\circ$ ($\text{VBI} = 0.738$), compared to $6.90^\circ$ in Congruent trials ($p < 0.001$).
-- **Cognitive Overhead**: Reaction times are significantly longer in Incongruent ($6235 \text{ ms}$) and Audio-only ($6454 \text{ ms}$) trials than Congruent ($4592 \text{ ms}$).
-- **Heterogeneous Correction**: Only Incongruent trials yield a statistically significant first-to-final angular error reduction (median drop from $60.68^\circ$ to $38.17^\circ$).
-- **Auditory Baseline Stability**: Front-back confusion rate is $< 0.3\%$ across all conditions, proving third-order Ambisonics provides a robust auditory baseline without front-back ambiguity.
