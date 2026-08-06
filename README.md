@@ -8,7 +8,7 @@
 ![Wwise](https://img.shields.io/badge/Wwise-Spatial%20Audio-red)
 ![Python](https://img.shields.io/badge/Python-3.10+-green?logo=python)
 
-This repository contains the Unity VR experiment implementation, spatial audio decoding pipeline, raw research dataset, and data analysis scripts for the research paper.
+This repository contains the Unity VR experiment implementation, raw research dataset, and data analysis scripts for the research paper. *(Note: The Ambisonics audio decoder is not included in this public repository. Please contact me directly if you are interested in the spatial audio decoding pipeline.)*
 
 ---
 
