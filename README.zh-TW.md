@@ -43,9 +43,20 @@
 * **資料收集系統：** 用於同步微觀嘗試追蹤與巨觀試次摘要的客製化遙測系統。
 * **統計分析 (Python)：** 用於顯著性檢定與資料視覺化的自動化流程。
 
-| 空間音訊實驗室（球形揚聲器陣列） | VR 實驗現場裝置 |
-| :---: | :---: |
-| ![空間音訊實驗室](images/sound-lab.jpg) | ![VR 實驗現場裝置](images/experiment.jpg) |
+<table>
+  <thead>
+    <tr>
+      <th width="50%">空間音訊實驗室（球形揚聲器陣列）</th>
+      <th width="50%">VR 實驗現場裝置</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center" width="50%"><img src="images/sound-lab.jpg" alt="空間音訊實驗室" width="450"></td>
+      <td align="center" width="50%"><img src="images/experiment.jpg" alt="VR 實驗現場裝置" width="450"></td>
+    </tr>
+  </tbody>
+</table>
 
 ### 儲存庫組織結構
 

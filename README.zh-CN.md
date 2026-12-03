@@ -43,9 +43,20 @@
 * **数据收集系统：** 用于同步微观尝试追踪与宏观试次摘要的定制遥测系统。
 * **统计分析 (Python)：** 用于显著性检验和数据可视化的自动化流水线。
 
-| 空间音频实验室（球形扬声器阵列） | VR 实验现场装置 |
-| :---: | :---: |
-| ![空间音频实验室](images/sound-lab.jpg) | ![VR 实验现场装置](images/experiment.jpg) |
+<table>
+  <thead>
+    <tr>
+      <th width="50%">空间音频实验室（球形扬声器阵列）</th>
+      <th width="50%">VR 实验现场装置</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center" width="50%"><img src="images/sound-lab.jpg" alt="空间音频实验室" width="450"></td>
+      <td align="center" width="50%"><img src="images/experiment.jpg" alt="VR 实验现场装置" width="450"></td>
+    </tr>
+  </tbody>
+</table>
 
 ### 仓库组织结构
 

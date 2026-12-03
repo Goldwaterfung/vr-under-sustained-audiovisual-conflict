@@ -43,9 +43,20 @@
 * **데이터 수집 시스템:** 마이크로 시도 트래킹 및 마크로 트라이얼 요약을 동기화하는 맞춤형 텔레메트리.
 * **통계 분석 (Python):** 유의성 검정 및 데이터 시각화를 위한 자동화 파이프라인.
 
-| 공간 음향 연구실(구형 스피커 돔) | VR 실험 환경 |
-| :---: | :---: |
-| ![공간 음향 연구실](images/sound-lab.jpg) | ![VR 실험 환경](images/experiment.jpg) |
+<table>
+  <thead>
+    <tr>
+      <th width="50%">공간 음향 연구실(구형 스피커 돔)</th>
+      <th width="50%">VR 실험 환경</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center" width="50%"><img src="images/sound-lab.jpg" alt="공간 음향 연구실" width="450"></td>
+      <td align="center" width="50%"><img src="images/experiment.jpg" alt="VR 실험 환경" width="450"></td>
+    </tr>
+  </tbody>
+</table>
 
 ### 저장소 구조
 

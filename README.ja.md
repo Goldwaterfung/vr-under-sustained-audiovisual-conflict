@@ -43,9 +43,20 @@
 * **データ収集システム:** マイクロ試行トラッキングとマクロ試行サマリーを同期記録するカスタムテレメトリ。
 * **統計解析 (Python):** 有意差検定とデータ可視化のための自動化パイプライン。
 
-| 立体音響ラボ（球体スピーカードーム） | VR 実験セットアップ |
-| :---: | :---: |
-| ![立体音響ラボ](images/sound-lab.jpg) | ![VR 実験セットアップ](images/experiment.jpg) |
+<table>
+  <thead>
+    <tr>
+      <th width="50%">立体音響ラボ（球体スピーカードーム）</th>
+      <th width="50%">VR 実験セットアップ</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center" width="50%"><img src="images/sound-lab.jpg" alt="立体音響ラボ" width="450"></td>
+      <td align="center" width="50%"><img src="images/experiment.jpg" alt="VR 実験セットアップ" width="450"></td>
+    </tr>
+  </tbody>
+</table>
 
 ### リポジトリ構成
 

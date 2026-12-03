@@ -43,9 +43,20 @@ As spatial computing and mixed reality merge digital graphics with physical spac
 * **Data Collection System:** Custom telemetry for synchronized micro-attempt tracking and macro-trial summaries.
 * **Statistical Analysis (Python):** Automated pipeline for significance testing and data visualization.
 
-| Spatial Audio Lab (Speaker Dome) | VR Experiment Setup |
-| :---: | :---: |
-| ![Spatial Audio Lab](images/sound-lab.jpg) | ![VR Experiment Setup](images/experiment.jpg) |
+<table>
+  <thead>
+    <tr>
+      <th width="50%">Spatial Audio Lab (Speaker Dome)</th>
+      <th width="50%">VR Experiment Setup</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center" width="50%"><img src="images/sound-lab.jpg" alt="Spatial Audio Lab" width="450"></td>
+      <td align="center" width="50%"><img src="images/experiment.jpg" alt="VR Experiment Setup" width="450"></td>
+    </tr>
+  </tbody>
+</table>
 
 ### Repository Organization
 
