@@ -3,7 +3,8 @@
 # Measuring Visual Capture in Virtual Reality under Sustained Audiovisual Conflict with Third-Order Ambisonics
 
 **VR Research Project: Spatial Audio & Behavioral Analysis**  
-*Accepted by IEEE International Conference on Virtual Reality 2026*
+*Published in IEEE International Conference on Virtual Reality 2026*  
+[IEEE Xplore](https://ieeexplore.ieee.org/document/11672319) | DOI: [10.1109/ICVR70658.2026.11672319](https://doi.org/10.1109/ICVR70658.2026.11672319)
 
 ![Unity](https://img.shields.io/badge/Unity-2022.3+-black?logo=unity)
 ![C#](https://img.shields.io/badge/C%23-DotNet-blue?logo=csharp)
@@ -41,6 +42,10 @@ As spatial computing and mixed reality merge digital graphics with physical spac
 * **Spatial Audio Rendering (Wwise):** Generates the 16-channel Third-Order Ambisonics auditory baseline.
 * **Data Collection System:** Custom telemetry for synchronized micro-attempt tracking and macro-trial summaries.
 * **Statistical Analysis (Python):** Automated pipeline for significance testing and data visualization.
+
+| Spatial Audio Lab (Speaker Dome) | VR Experiment Setup |
+| :---: | :---: |
+| ![Spatial Audio Lab](images/sound-lab.jpg) | ![VR Experiment Setup](images/experiment.jpg) |
 
 ### Repository Organization
 
@@ -121,6 +126,12 @@ The experiment consists of **5 practice trials** (Congruent) followed by **60 ma
   * **Takeaway:** Over repeated attempts, users can partially correct their mistakes and re-align their spatial judgment.
 - **Auditory Baseline Stability**: Front-back confusion rate is $< 0.3\%$ across all conditions.
   * **Takeaway:** Third-order Ambisonics provides a robust auditory baseline without front-back ambiguity, proving errors were due to visual bias, not poor audio quality.
+
+![First-attempt Angular Localization Error by Condition](images/1_angular_error_by_condition.png)
+
+![First-attempt Response Time by Condition](images/3_response_time_by_condition.png)
+
+![First-vs-Final Angular Error by Condition](images/5_first_vs_final_angular_error.png)
 
 ---
 

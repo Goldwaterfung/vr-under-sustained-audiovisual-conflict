@@ -3,7 +3,8 @@
 # 在高阶 Ambisonics 持续视听冲突下测量虚拟现实中的视觉捕获效应
 
 **VR 研究项目：空间音频与行为分析**  
-*已被 IEEE International Conference on Virtual Reality 2026 接收*
+*已发表于 IEEE International Conference on Virtual Reality 2026*  
+[IEEE Xplore](https://ieeexplore.ieee.org/document/11672319) | DOI: [10.1109/ICVR70658.2026.11672319](https://doi.org/10.1109/ICVR70658.2026.11672319)
 
 ![Unity](https://img.shields.io/badge/Unity-2022.3+-black?logo=unity)
 ![C#](https://img.shields.io/badge/C%23-DotNet-blue?logo=csharp)
@@ -41,6 +42,10 @@
 * **空间音频渲染 (Wwise)：** 生成 16 通道三阶 Ambisonics (Third-Order Ambisonics) 听觉基线。
 * **数据收集系统：** 用于同步微观尝试追踪与宏观试次摘要的定制遥测系统。
 * **统计分析 (Python)：** 用于显著性检验和数据可视化的自动化流水线。
+
+| 空间音频实验室（球形扬声器阵列） | VR 实验现场装置 |
+| :---: | :---: |
+| ![空间音频实验室](images/sound-lab.jpg) | ![VR 实验现场装置](images/experiment.jpg) |
 
 ### 仓库组织结构
 
@@ -121,6 +126,12 @@ vr-under-sustained-audiovisual-conflict/
   * **结论：** 经过多次尝试，用户可以部分纠正错误并重新对齐空间判断。
 - **听觉基线稳定性 (Auditory Baseline Stability)**：在所有条件下，前后混淆率 (Front-back confusion rate) 均低于 $< 0.3\%$。
   * **结论：** 三阶 Ambisonics 提供了可靠且无前后歧义的听觉基线，证明定位误差源于视觉偏置，而非音频质量低下。
+
+![各条件首次尝试角度定位误差](images/1_angular_error_by_condition.png)
+
+![各条件首次尝试反应时间](images/3_response_time_by_condition.png)
+
+![各条件首次与最终角度误差对比](images/5_first_vs_final_angular_error.png)
 
 ---
 

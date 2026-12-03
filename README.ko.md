@@ -3,7 +3,8 @@
 # 3차 앰비소닉스 기반의 지속적인 시청각 충돌 환경에서 가상현실 내 시각적 포획(Visual Capture) 측정
 
 **VR 연구 프로젝트: 공간 음향 및 행동 분석**  
-*IEEE International Conference on Virtual Reality 2026 채택*
+*IEEE International Conference on Virtual Reality 2026 게재*  
+[IEEE Xplore](https://ieeexplore.ieee.org/document/11672319) | DOI: [10.1109/ICVR70658.2026.11672319](https://doi.org/10.1109/ICVR70658.2026.11672319)
 
 ![Unity](https://img.shields.io/badge/Unity-2022.3+-black?logo=unity)
 ![C#](https://img.shields.io/badge/C%23-DotNet-blue?logo=csharp)
@@ -41,6 +42,10 @@
 * **공간 음향 렌더링 (Wwise):** 16채널 3차 앰비소닉스 (Third-Order Ambisonics) 청각 베이스라인 생성.
 * **데이터 수집 시스템:** 마이크로 시도 트래킹 및 마크로 트라이얼 요약을 동기화하는 맞춤형 텔레메트리.
 * **통계 분석 (Python):** 유의성 검정 및 데이터 시각화를 위한 자동화 파이프라인.
+
+| 공간 음향 연구실(구형 스피커 돔) | VR 실험 환경 |
+| :---: | :---: |
+| ![공간 음향 연구실](images/sound-lab.jpg) | ![VR 실험 환경](images/experiment.jpg) |
 
 ### 저장소 구조
 
@@ -121,6 +126,12 @@ vr-under-sustained-audiovisual-conflict/
   * **핵심 시사점:** 반복적인 시도를 통해 사용자는 오차를 부분적으로 수정하고 공간 판단을 다시 조율할 수 있습니다.
 - **청각 베이스라인 안정성 (Auditory Baseline Stability)**: 전후 혼동률 (Front-back confusion rate)은 모든 조건에서 $< 0.3\%$였습니다.
   * **핵심 시사점:** 3차 앰비소닉스는 전후 모호성이 없는 견고한 청각 베이스라인을 제공하며, 오차가 음질 저하가 아닌 시각적 편향 때문임을 증명합니다.
+
+![조건별 첫 번째 시도의 각도 정위 오차](images/1_angular_error_by_condition.png)
+
+![조건별 첫 번째 시도의 반응 시간](images/3_response_time_by_condition.png)
+
+![조건별 첫 번째 시도와 최종 시도의 각도 오차 비교](images/5_first_vs_final_angular_error.png)
 
 ---
 

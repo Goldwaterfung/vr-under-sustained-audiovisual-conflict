@@ -3,7 +3,8 @@
 # 3次アンビソニックスを用いた持続的な視聴覚競合下におけるVR内の視覚捕獲（ビジュアルキャプチャ）の計測
 
 **VR研究プロジェクト：立体音響と行動分析**  
-*IEEE International Conference on Virtual Reality 2026 採択*
+*IEEE International Conference on Virtual Reality 2026 掲載*  
+[IEEE Xplore](https://ieeexplore.ieee.org/document/11672319) | DOI: [10.1109/ICVR70658.2026.11672319](https://doi.org/10.1109/ICVR70658.2026.11672319)
 
 ![Unity](https://img.shields.io/badge/Unity-2022.3+-black?logo=unity)
 ![C#](https://img.shields.io/badge/C%23-DotNet-blue?logo=csharp)
@@ -41,6 +42,10 @@
 * **立体音響レンダリング (Wwise):** 16 チャンネルの 3 次アンビソニックス (Third-Order Ambisonics) 聴覚ベースラインを生成。
 * **データ収集システム:** マイクロ試行トラッキングとマクロ試行サマリーを同期記録するカスタムテレメトリ。
 * **統計解析 (Python):** 有意差検定とデータ可視化のための自動化パイプライン。
+
+| 立体音響ラボ（球体スピーカードーム） | VR 実験セットアップ |
+| :---: | :---: |
+| ![立体音響ラボ](images/sound-lab.jpg) | ![VR 実験セットアップ](images/experiment.jpg) |
 
 ### リポジトリ構成
 
@@ -121,6 +126,12 @@ vr-under-sustained-audiovisual-conflict/
   * **要点:** 繰り返しの試行を通じて、ユーザーは誤りを部分的に修正し、空間判断を再調整することができます。
 - **聴覚ベースラインの安定性 (Auditory Baseline Stability)**: 前後混乱率 (Front-back confusion rate) は全条件で $< 0.3\%$ でした。
   * **要点:** 3次アンビソニックスは、前後があいまいにならない堅牢な聴覚ベースラインを提供し、エラーが音質の悪さではなく視覚バイアスによるものであることを証明しています。
+
+![条件別の初回試行における角度定位誤差](images/1_angular_error_by_condition.png)
+
+![条件別の初回試行における反応時間](images/3_response_time_by_condition.png)
+
+![条件別の初回と最終試行における角度誤差の比較](images/5_first_vs_final_angular_error.png)
 
 ---
 
